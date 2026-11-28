@@ -105,9 +105,10 @@ export const BUSINESS: BusinessConfig = {
   },
   address: {
     listedForOwnerReview:
-      '3/337-1-2, Nayak Sab Street, Revenue Ward No. 3, Kadapa, Andhra Pradesh 516001',
-    confirmedVisitorAddress: '',
-    nearestLandmark: '',
+      '3/337-1-2, Nayak Sab Street, Opp. Andhra Spice, Kadapa, Andhra Pradesh 516001',
+    confirmedVisitorAddress:
+      '3/337-1-2, Nayak Sab Street, Opp. Andhra Spice, Kadapa, Andhra Pradesh 516001',
+    nearestLandmark: 'Opp. Andhra Spice, Nayak Sab Street',
   },
   hours: {
     dineIn: '',
@@ -198,7 +199,7 @@ export const RESTAURANT_FAQS: FaqItem[] = [
   {
     question: 'Where is Kakatiya Family Restaurant located?',
     answer:
-      'The restaurant is located in the New Bus Stand area, Kadapa, Andhra Pradesh. Visitors can open the Google listing directly from the Home or Visit Us page or call +91 95505 22214 for landmark help.',
+      'Kakatiya Family Restaurant is located at 3/337-1-2, Nayak Sab Street, Opp. Andhra Spice, in the New Bus Stand area, Kadapa, Andhra Pradesh 516001. Visitors can open the Google listing directly from the Home or Visit Us page or call +91 95505 22214.',
   },
   {
     question: 'How can families check today’s menu, seating, or mandi portions?',

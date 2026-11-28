@@ -14,7 +14,8 @@ export function buildRestaurantJsonLd(siteOrigin: URL): Record<string, unknown> 
   };
 
   if (BUSINESS.address.confirmedVisitorAddress.trim()) {
-    address.streetAddress = BUSINESS.address.confirmedVisitorAddress.trim();
+    address.streetAddress = '3/337-1-2, Nayak Sab Street, Opp. Andhra Spice';
+    address.postalCode = '516001';
   }
 
   const menuSections = getCategoriesWithItems().map((cat) => ({

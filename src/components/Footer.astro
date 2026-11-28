@@ -30,6 +30,11 @@ const whatsappHref = getWhatsAppHref();
           <p class="site-footer__location">{BUSINESS.prominentLocation}</p>
         </div>
       </div>
+      {
+        BUSINESS.address.confirmedVisitorAddress && (
+          <p class="site-footer__address">{BUSINESS.address.confirmedVisitorAddress}</p>
+        )
+      }
       <p class="site-footer__desc">{BUSINESS.cuisineSummary}</p>
     </div>
 
@@ -173,6 +178,15 @@ const whatsappHref = getWhatsAppHref();
   .site-footer__location {
     font-size: 0.9375rem;
     color: rgba(255, 248, 238, 0.85);
+  }
+
+  .site-footer__address {
+    max-width: 38ch;
+    margin-bottom: 0.55rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-ivory);
+    line-height: 1.5;
   }
 
   .site-footer__desc {
