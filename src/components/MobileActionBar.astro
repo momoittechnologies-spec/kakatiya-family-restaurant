@@ -1,5 +1,5 @@
 ---
-import { BUSINESS, getMapAction, getWhatsAppHref } from '../data/business';
+import { BUSINESS, getWhatsAppHref } from '../data/business';
 
 interface Props {
   currentPath: string;
@@ -7,34 +7,86 @@ interface Props {
 }
 
 const { currentPath, pageKey } = Astro.props;
-const mapAction = getMapAction();
 const whatsappHref = getWhatsAppHref();
-const isMenuPage = currentPath.startsWith('/menu');
+
+const isHome = currentPath === '/' || currentPath === '';
+const isMenu = currentPath.startsWith('/menu');
+const isVisit = currentPath.startsWith('/visit');
 ---
 
 <nav class="mobile-bar" aria-label="Quick customer actions">
   <a
-    href="/menu/"
-    class:list={['mobile-bar__item', { 'is-active': isMenuPage }]}
-    aria-current={isMenuPage ? 'page' : undefined}
+    href="/"
+    class:list={['mobile-bar__item', { 'is-active': isHome }]}
+    aria-current={isHome ? 'page' : undefined}
   >
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-      <line x1="9" y1="8" x2="16" y2="8"></line>
-      <line x1="9" y1="12" x2="16" y2="12"></line>
-    </svg>
+    <span class="mobile-bar__icon-wrap">
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+    </span>
+    <span>Home</span>
+  </a>
+
+  <a
+    href="/menu/"
+    class:list={['mobile-bar__item', { 'is-active': isMenu }]}
+    aria-current={isMenu ? 'page' : undefined}
+  >
+    <span class="mobile-bar__icon-wrap">
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        <line x1="9" y1="8" x2="16" y2="8"></line>
+        <line x1="9" y1="12" x2="16" y2="12"></line>
+      </svg>
+    </span>
     <span>Menu</span>
+  </a>
+
+  <a
+    href="/visit/"
+    class:list={['mobile-bar__item', { 'is-active': isVisit }]}
+    aria-current={isVisit ? 'page' : undefined}
+  >
+    <span class="mobile-bar__icon-wrap">
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+    </span>
+    <span>Visit</span>
   </a>
 
   <a
@@ -44,21 +96,23 @@ const isMenuPage = currentPath.startsWith('/menu');
     data-track-page={pageKey}
     data-track-placement="mobile_bar"
   >
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path
-        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-      ></path>
-    </svg>
+    <span class="mobile-bar__icon-wrap">
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+        ></path>
+      </svg>
+    </span>
     <span>Call</span>
   </a>
 
@@ -73,49 +127,25 @@ const isMenuPage = currentPath.startsWith('/menu');
         data-track-page={pageKey}
         data-track-placement="mobile_bar"
       >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-        </svg>
+        <span class="mobile-bar__icon-wrap">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+        </span>
         <span>WhatsApp</span>
       </a>
     )
   }
-
-  <a
-    href={mapAction.href}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="mobile-bar__item"
-    data-track-event="map_click"
-    data-track-page={pageKey}
-    data-track-placement="mobile_bar"
-  >
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-      <circle cx="12" cy="10" r="3"></circle>
-    </svg>
-    <span>{mapAction.mobileLabel}</span>
-  </a>
 </nav>
 
 <style>
@@ -126,11 +156,13 @@ const isMenuPage = currentPath.startsWith('/menu');
     bottom: 0;
     z-index: 50;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background-color: var(--color-teal-deep);
-    border-top: 2px solid var(--color-gold);
+    grid-template-columns: repeat(5, 1fr);
+    background-color: rgba(4, 41, 39, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1.5px solid rgba(184, 137, 55, 0.72);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    box-shadow: 0 -6px 20px rgba(4, 24, 23, 0.34);
+    box-shadow: 0 -8px 24px rgba(4, 24, 23, 0.36);
   }
 
   .mobile-bar__item {
@@ -138,34 +170,49 @@ const isMenuPage = currentPath.startsWith('/menu');
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.18rem;
+    gap: 0.15rem;
     min-height: var(--mobile-bar-height);
-    padding: 0.35rem 0.15rem;
-    color: var(--color-white);
+    padding: 0.35rem 0.1rem;
+    color: rgba(255, 248, 238, 0.84);
     text-decoration: none;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.01em;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 110ms ease, color 140ms ease;
   }
 
-  .mobile-bar__item + .mobile-bar__item {
-    border-left: 1px solid rgba(255, 248, 238, 0.14);
+  .mobile-bar__item:active {
+    transform: scale(0.93);
   }
 
-  .mobile-bar__item:hover,
-  .mobile-bar__item:focus-visible {
-    background-color: var(--color-teal);
+  .mobile-bar__icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 1.65rem;
+    border-radius: 999px;
+    transition: background-color 140ms ease;
+  }
+
+  .mobile-bar__item.is-active {
     color: var(--color-gold-light);
+    font-weight: 700;
+  }
+
+  .mobile-bar__item.is-active .mobile-bar__icon-wrap {
+    background-color: rgba(184, 137, 55, 0.22);
+    color: var(--color-gold-light);
+  }
+
+  .mobile-bar__item--wa {
+    color: #8ce9d9;
   }
 
   .mobile-bar__item:focus-visible {
     outline-color: var(--color-gold-light);
     outline-offset: -3px;
-  }
-
-  .mobile-bar__item.is-active {
-    background-color: var(--color-teal-soft);
-    color: var(--color-gold-light);
   }
 
   @media (min-width: 820px) {

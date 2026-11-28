@@ -35,6 +35,11 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     <meta name="description" content={description} />
     <meta name="keywords" content="Kakatiya Family Restaurant, Kadapa, Chicken Mandi Kadapa, Tandoori Chicken Mandi, Guntur Chicken, Natukodi Roast, Railway Station Road Kadapa, Hyderabadi Mandi Kadapa, Andhra Chicken Kadapa" />
     <meta name="theme-color" content="#073F3D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kakatiya" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="canonical" href={canonicalUrl} />
 
     {isPreview ? (

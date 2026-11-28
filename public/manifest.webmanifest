@@ -1,0 +1,21 @@
+{
+  "name": "Kakatiya Family Restaurant",
+  "short_name": "Kakatiya",
+  "description": "Chicken Mandi, Andhra chicken dishes, starters, and evening bajji on Railway Station Road, Kadapa.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8EE",
+  "theme_color": "#073F3D",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

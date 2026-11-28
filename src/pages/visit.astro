@@ -25,9 +25,9 @@ const mapAction = getMapAction();
   <section class="visit-masthead">
     <div class="container">
       <p class="eyebrow">Visit &amp; Concierge</p>
-      <h1 class="visit-masthead__title">{BUSINESS.name}</h1>
+      <h1 class="visit-masthead__title">KAKATIYA FAMILY RESTAURANT</h1>
       <p class="visit-masthead__telugu telugu" lang="te">{BUSINESS.teluguName}</p>
-      <p class="visit-masthead__locality">{BUSINESS.prominentLocation}</p>
+      <p class="visit-masthead__locality">{BUSINESS.city} · {BUSINESS.locality}</p>
     </div>
   </section>
 
@@ -228,6 +228,8 @@ const mapAction = getMapAction();
   .visit-masthead__title {
     margin-top: 0.45rem;
     color: var(--color-ivory);
+    font-size: clamp(1.22rem, 5.2vw, 3.25rem);
+    white-space: nowrap;
   }
 
   .visit-masthead__telugu {

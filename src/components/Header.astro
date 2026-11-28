@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logoImg from '../assets/images/kakatiya-logo.png';
-import { BUSINESS, getWhatsAppHref } from '../data/business';
+import { BUSINESS, getMapAction, getWhatsAppHref } from '../data/business';
 
 interface Props {
   currentPath: string;
@@ -10,6 +10,7 @@ interface Props {
 
 const { currentPath, pageKey } = Astro.props;
 const whatsappHref = getWhatsAppHref();
+const mapAction = getMapAction();
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -25,7 +26,7 @@ const isActive = (href: string) => {
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a href="/" class="brand" aria-label={`${BUSINESS.name} — Home`}>
+    <a href="/" class="brand" aria-label={`${BUSINESS.name}, ${BUSINESS.city} — Home`}>
       <Image
         src={logoImg}
         alt={`${BUSINESS.name} circular emblem`}
@@ -36,11 +37,40 @@ const isActive = (href: string) => {
         decoding="sync"
       />
       <span class="brand__text">
-        <span class="brand__name">Kakatiya</span>
-        <span class="brand__sub">Family Restaurant</span>
+        <span class="brand__name">KAKATIYA FAMILY RESTAURANT</span>
+        <span class="brand__sub">{BUSINESS.city}</span>
       </span>
     </a>
 
+    <!-- Mobile App Quick Map Icon Button -->
+    <a
+      href={mapAction.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="header-map-pill"
+      aria-label={`${mapAction.label} — ${BUSINESS.name}, ${BUSINESS.city}`}
+      title={mapAction.label}
+      data-track-event="map_click"
+      data-track-page={pageKey}
+      data-track-placement="header_mobile"
+    >
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+    </a>
+
+    <!-- Desktop Navigation -->
     <nav class="site-nav" aria-label="Primary navigation">
       <ul class="site-nav__list">
         {
@@ -123,19 +153,20 @@ const isActive = (href: string) => {
     position: sticky;
     top: 0;
     z-index: 40;
-    background-color: rgba(255, 248, 238, 0.96);
-    backdrop-filter: blur(10px);
+    background-color: rgba(255, 248, 238, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--color-sand-border);
-    box-shadow: 0 1px 0 rgba(184, 137, 55, 0.22);
+    box-shadow: 0 2px 12px rgba(7, 63, 61, 0.06);
   }
 
   .site-header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.35rem;
-    min-height: 3.65rem;
-    padding-block: 0.3rem;
+    gap: 0.45rem;
+    min-height: 3.7rem;
+    padding-block: 0.35rem;
   }
 
   .brand {
@@ -144,7 +175,8 @@ const isActive = (href: string) => {
     gap: 0.45rem;
     text-decoration: none;
     color: var(--color-charcoal);
-    flex-shrink: 0;
+    min-width: 0;
+    flex-shrink: 1;
   }
 
   .brand__emblem {
@@ -157,29 +189,58 @@ const isActive = (href: string) => {
   .brand__text {
     display: flex;
     flex-direction: column;
-    line-height: 1.05;
+    line-height: 1.08;
+    min-width: 0;
   }
 
   .brand__name {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(0.78rem, 3.35vw, 1.08rem);
+    letter-spacing: 0.015em;
     color: var(--color-teal);
-    letter-spacing: 0.01em;
+    white-space: nowrap;
   }
 
   .brand__sub {
-    font-family: var(--font-sans);
-    font-size: 0.61rem;
+    font-family: var(--font-heritage);
+    font-size: 0.65rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-charcoal-muted);
+    color: var(--color-gold);
+    margin-top: 0.08rem;
+  }
+
+  .header-map-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 50%;
+    background-color: var(--color-sand);
+    border: 1px solid var(--color-sand-border);
+    color: var(--color-teal);
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: transform 120ms ease, background-color 140ms ease;
+  }
+
+  .header-map-pill:active {
+    transform: scale(0.95);
+    background-color: var(--color-sand-deep);
+  }
+
+  .site-nav,
+  .header-actions {
+    display: none;
   }
 
   .site-nav__list {
     display: flex;
     align-items: center;
-    gap: 0.05rem;
+    gap: 0.4rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -189,8 +250,8 @@ const isActive = (href: string) => {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0.35rem 0.36rem;
-    font-size: 0.8125rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.94rem;
     font-weight: 600;
     color: var(--color-charcoal);
     text-decoration: none;
@@ -211,45 +272,12 @@ const isActive = (href: string) => {
   .site-nav__link.is-active::after {
     content: '';
     position: absolute;
-    left: 0.36rem;
-    right: 0.36rem;
+    left: 0.7rem;
+    right: 0.7rem;
     bottom: 0.45rem;
     height: 2px;
     background-color: var(--color-gold);
     border-radius: 1px;
-  }
-
-  .header-actions {
-    display: none;
-  }
-
-  @media (min-width: 480px) {
-    .brand__emblem {
-      width: 2.55rem;
-      height: 2.55rem;
-    }
-
-    .brand__name {
-      font-size: 1.24rem;
-    }
-
-    .brand__sub {
-      font-size: 0.68rem;
-    }
-
-    .site-nav__list {
-      gap: 0.35rem;
-    }
-
-    .site-nav__link {
-      padding: 0.45rem 0.7rem;
-      font-size: 0.94rem;
-    }
-
-    .site-nav__link.is-active::after {
-      left: 0.7rem;
-      right: 0.7rem;
-    }
   }
 
   @media (min-width: 820px) {
@@ -261,28 +289,31 @@ const isActive = (href: string) => {
 
     .brand {
       gap: 0.75rem;
+      flex-shrink: 0;
     }
 
     .brand__emblem {
-      width: 3.1rem;
-      height: 3.1rem;
+      width: 3rem;
+      height: 3rem;
     }
 
     .brand__name {
-      font-size: 1.48rem;
+      font-size: clamp(1.12rem, 1.35vw, 1.34rem);
+      letter-spacing: 0.04em;
     }
 
     .brand__sub {
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+    }
+
+    .header-map-pill {
+      display: none;
     }
 
     .site-nav {
+      display: block;
       margin-left: auto;
-    }
-
-    .site-nav__list {
-      gap: 0.45rem;
     }
 
     .header-actions {

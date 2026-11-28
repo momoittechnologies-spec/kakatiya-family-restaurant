@@ -490,8 +490,15 @@ const whatsappHref = getWhatsAppHref(
 
   .diet-filter {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
     gap: 0.45rem;
+    width: 100%;
+  }
+
+  .diet-filter::-webkit-scrollbar {
+    display: none;
   }
 
   .diet-pill {
@@ -504,6 +511,8 @@ const whatsappHref = getWhatsAppHref(
     font-family: var(--font-sans);
     font-size: 0.86rem;
     font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
   }
 
