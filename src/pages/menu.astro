@@ -8,10 +8,16 @@ import {
   getAvailableMenuItems,
   getCategoriesWithItems,
 } from '../data/menu';
-import { buildRestaurantJsonLd } from '../lib/schema';
+import { buildBreadcrumbJsonLd, buildRestaurantJsonLd } from '../lib/schema';
 
 const siteOrigin = Astro.site ?? new URL('https://kakatiya-family-restaurant.pages.dev');
-const jsonLd = buildRestaurantJsonLd(siteOrigin);
+const jsonLd = [
+  buildRestaurantJsonLd(siteOrigin),
+  buildBreadcrumbJsonLd(siteOrigin, [
+    { name: 'Home', path: '/' },
+    { name: 'Menu Highlights', path: '/menu/' },
+  ]),
+];
 const categories = getCategoriesWithItems();
 const totalItems = getAvailableMenuItems().length;
 const showSearch = totalItems >= MENU_META.searchThreshold;
@@ -22,7 +28,7 @@ const whatsappHref = getWhatsAppHref(
 
 <BaseLayout
   title="Menu Highlights | Kakatiya Family Restaurant, Kadapa"
-  description="Browse chicken mandi, Andhra chicken dishes, chicken starters, evening bites, and rice dishes at Kakatiya Family Restaurant, New Bus Stand area, Kadapa."
+  description="Browse chicken mandi, Guntur chicken, Natukodi roast, chicken starters, evening bajji, and rice dishes with Telugu dish names at Kakatiya Family Restaurant, Kadapa."
   pageKey="menu"
   jsonLd={jsonLd}
 >
@@ -30,9 +36,12 @@ const whatsappHref = getWhatsAppHref(
     <div class="container menu-masthead__grid">
       <div>
         <p class="eyebrow">{BUSINESS.prominentLocation}</p>
-        <h1 class="menu-masthead__title">{MENU_META.pageTitleHeading}</h1>
+        <h1 class="menu-masthead__title">
+          {MENU_META.pageTitleHeading}
+        </h1>
         <p class="menu-masthead__sub">
-          Hyderabadi and Arabian chicken mandi alongside Andhra chicken roasts and evening bajji.
+          Hyderabadi and Arabian chicken mandi alongside fiery Andhra chicken roasts, starters,
+          evening bajji, and rice dishes.
         </p>
       </div>
 
@@ -568,7 +577,7 @@ const whatsappHref = getWhatsAppHref(
     display: block;
     font-size: 0.98rem;
     color: var(--color-charcoal-muted);
-    margin-top: 0.2rem;
+    margin-top: 0.25rem;
   }
 
   .menu-category__desc {
@@ -628,16 +637,16 @@ const whatsappHref = getWhatsAppHref(
   }
 
   .dish-row__name {
-    font-family: var(--font-sans);
-    font-size: 1.125rem;
+    font-family: var(--font-display);
+    font-size: 1.38rem;
     font-weight: 700;
-    line-height: 1.35;
-    color: var(--color-charcoal);
+    line-height: 1.25;
+    color: var(--color-teal);
     overflow-wrap: anywhere;
   }
 
   .dish-row__telugu {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     color: var(--color-charcoal-muted);
   }
 
@@ -692,7 +701,7 @@ const whatsappHref = getWhatsAppHref(
 
   .menu-enquiry__title {
     color: var(--color-ivory);
-    font-size: 1.5rem;
+    font-size: 1.65rem;
   }
 
   .menu-enquiry__copy {

@@ -1,11 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WhatsAppConcierge from '../components/WhatsAppConcierge.astro';
-import { BUSINESS, getMapAction } from '../data/business';
-import { buildRestaurantJsonLd } from '../lib/schema';
+import { BUSINESS, RESTAURANT_FAQS, getMapAction } from '../data/business';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildRestaurantJsonLd } from '../lib/schema';
 
 const siteOrigin = Astro.site ?? new URL('https://kakatiya-family-restaurant.pages.dev');
-const jsonLd = buildRestaurantJsonLd(siteOrigin);
+const jsonLd = [
+  buildRestaurantJsonLd(siteOrigin),
+  buildFaqJsonLd(),
+  buildBreadcrumbJsonLd(siteOrigin, [
+    { name: 'Home', path: '/' },
+    { name: 'Visit Us', path: '/visit/' },
+  ]),
+];
 const mapAction = getMapAction();
 ---
 
@@ -19,6 +26,7 @@ const mapAction = getMapAction();
     <div class="container">
       <p class="eyebrow">Visit &amp; Concierge</p>
       <h1 class="visit-masthead__title">{BUSINESS.name}</h1>
+      <p class="visit-masthead__telugu telugu" lang="te">{BUSINESS.teluguName}</p>
       <p class="visit-masthead__locality">{BUSINESS.prominentLocation}</p>
     </div>
   </section>
@@ -64,6 +72,11 @@ const mapAction = getMapAction();
                 {BUSINESS.phoneDisplay}
               </a>
             </dd>
+          </div>
+
+          <div class="visit-facts__row">
+            <dt>Cuisine Focus</dt>
+            <dd>{BUSINESS.cuisineSummary}</dd>
           </div>
 
           {
@@ -175,6 +188,24 @@ const mapAction = getMapAction();
     </div>
   </section>
 
+  <!-- Visitor FAQ -->
+  <section class="section visit-faq-band" aria-labelledby="visit-faq-heading">
+    <div class="container">
+      <p class="eyebrow eyebrow--teal">Helpful Answers</p>
+      <h2 id="visit-faq-heading" class="visit-faq-title">Before you visit</h2>
+      <div class="visit-faq-grid">
+        {
+          RESTAURANT_FAQS.map((faq) => (
+            <article class="visit-faq-card">
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <section class="section visit-menu-strip">
     <div class="container visit-menu-strip__inner">
       <div>
@@ -199,8 +230,14 @@ const mapAction = getMapAction();
     color: var(--color-ivory);
   }
 
+  .visit-masthead__telugu {
+    margin-top: 0.3rem;
+    font-size: 0.98rem;
+    color: rgba(226, 190, 118, 0.9);
+  }
+
   .visit-masthead__locality {
-    margin-top: 0.35rem;
+    margin-top: 0.3rem;
     font-size: 1.15rem;
     font-weight: 600;
     color: var(--color-gold-light);
@@ -364,6 +401,35 @@ const mapAction = getMapAction();
   .external-link-row:hover .external-link-row__title {
     color: var(--color-gold-light);
     text-decoration: underline;
+  }
+
+  .visit-faq-title {
+    margin-top: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .visit-faq-grid {
+    display: grid;
+    gap: 1.15rem;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+
+  .visit-faq-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-sand-border);
+    border-top: 2px solid var(--color-gold);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.35rem;
+  }
+
+  .visit-faq-card h3 {
+    font-size: 1.28rem;
+  }
+
+  .visit-faq-card p {
+    margin-top: 0.5rem;
+    color: var(--color-charcoal-muted);
+    font-size: 0.94rem;
   }
 
   .visit-menu-strip {

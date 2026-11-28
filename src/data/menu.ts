@@ -5,12 +5,6 @@ import natukodiRoastImg from '../assets/images/dish-natukodi-roast.jpg';
 
 /**
  * Menu categories and items for Kakatiya Family Restaurant.
- *
- * Owner guide:
- * - Add a dish: append an object to `MENU_ITEMS` with a unique `id` and matching `categoryId`.
- * - Add or change a dine-in price: set `priceInr` (e.g. `priceInr: 320`). Leave undefined if unpublished.
- * - Hide an unavailable dish: set `available: false`.
- * - Swap dish photography: replace the imported image in `src/assets/images/` and set `isIllustrative: false`.
  */
 
 export type DietaryType = 'veg' | 'non-veg';
@@ -51,26 +45,32 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: 'mandi',
     name: 'Mandi',
-    description: 'Arabian and Hyderabadi fragrant basmati platters built for sharing.',
+    teluguName: 'చికెన్ మండి',
+    description: 'Arabian and Hyderabadi fragrant basmati platters built for family sharing.',
   },
   {
     id: 'andhra-chicken',
     name: 'Andhra Chicken Dishes',
-    description: 'Fiery regional chicken roasts and dry-spiced favourites.',
+    teluguName: 'ఆంధ్రా చికెన్ వంటకాలు',
+    description: 'Fiery regional chicken roasts and dry-spiced Andhra favourites.',
   },
   {
     id: 'chicken-starters',
     name: 'Chicken Starters',
-    description: 'Crisp, spiced starters suited for the table before mains.',
+    teluguName: 'చికెన్ స్టార్టర్స్',
+    description: 'Crisp, spiced starters suited for the table before main platters.',
   },
   {
     id: 'evening-bites',
     name: 'Evening Bites',
-    description: 'Hot crisp plantain and chilli bajji.',
+    teluguName: 'సాయంత్రం స్నాక్స్',
+    description: 'Freshly fried vegetarian bajji served hot in the evening.',
   },
   {
     id: 'rice-dishes',
     name: 'Rice Dishes',
+    teluguName: 'రైస్ వంటకాలు',
+    description: 'Comforting rice preparation alongside curries and starters.',
   },
 ];
 
@@ -80,6 +80,8 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'grill-chicken-mandi',
     categoryId: 'mandi',
     name: 'Grill Chicken Mandi',
+    teluguName: 'గ్రిల్ చికెన్ మండి',
+    description: 'Char-grilled spiced chicken served over seasoned basmati mandi rice.',
     dietary: 'non-veg',
     available: true,
   },
@@ -87,6 +89,9 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tandoori-chicken-mandi',
     categoryId: 'mandi',
     name: 'Tandoori Chicken Mandi',
+    teluguName: 'తాండూరి చికెన్ మండి',
+    description:
+      'Tandoori-spiced roasted chicken layered over aromatic saffron basmati mandi rice with traditional accompaniments.',
     dietary: 'non-veg',
     available: true,
     featuredOnHome: true,
@@ -100,6 +105,8 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'broasted-chicken-mandi',
     categoryId: 'mandi',
     name: 'Broasted Chicken Mandi',
+    teluguName: 'బ్రోస్టెడ్ చికెన్ మండి',
+    description: 'Crisp golden broasted chicken paired with spiced mandi rice.',
     dietary: 'non-veg',
     available: true,
   },
@@ -109,6 +116,8 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'guntur-chicken',
     categoryId: 'andhra-chicken',
     name: 'Guntur Chicken',
+    teluguName: 'గుంటూరు చికెన్',
+    description: 'Signature fiery Guntur chilli and curry-leaf chicken roast.',
     dietary: 'non-veg',
     available: true,
     featuredOnHome: true,
@@ -122,6 +131,8 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'andhra-chilli-chicken',
     categoryId: 'andhra-chicken',
     name: 'Andhra Chilli Chicken',
+    teluguName: 'ఆంధ్రా చిల్లీ చికెన్',
+    description: 'Bold green and red chilli tossed chicken cooked Andhra style.',
     dietary: 'non-veg',
     available: true,
   },
@@ -129,6 +140,8 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'natukodi-roast',
     categoryId: 'andhra-chicken',
     name: 'Natukodi Roast',
+    teluguName: 'నాటుకోడి రోస్ట్',
+    description: 'Country chicken slow-roasted with crushed black pepper, shallots, and spices.',
     dietary: 'non-veg',
     available: true,
     featuredOnHome: true,
@@ -144,6 +157,8 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'chicken-65',
     categoryId: 'chicken-starters',
     name: 'Chicken 65',
+    teluguName: 'చికెన్ 65',
+    description: 'Crisp South Indian spiced boneless chicken tempered with curry leaves.',
     dietary: 'non-veg',
     available: true,
   },
@@ -151,6 +166,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'royal-chicken',
     categoryId: 'chicken-starters',
     name: 'Royal Chicken',
+    teluguName: 'రాయల్ చికెన్',
     dietary: 'non-veg',
     available: true,
   },
@@ -158,6 +174,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'chicken-dilruba',
     categoryId: 'chicken-starters',
     name: 'Chicken Dilruba',
+    teluguName: 'చికెన్ దిల్‌రుబా',
     dietary: 'non-veg',
     available: true,
   },
@@ -167,6 +184,8 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'aratikaya-bajji',
     categoryId: 'evening-bites',
     name: 'Aratikaya Bajji',
+    teluguName: 'అరటికాయ బజ్జీ',
+    description: 'Crisp gram-flour battered raw plantain fritters.',
     dietary: 'veg',
     available: true,
     featuredOnHome: true,
@@ -175,6 +194,8 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'mirpakaya-bajji',
     categoryId: 'evening-bites',
     name: 'Mirpakaya Bajji',
+    teluguName: 'మిరపకాయ బజ్జీ',
+    description: 'Classic Andhra crisp stuffed chilli bajji.',
     dietary: 'veg',
     available: true,
   },
@@ -184,6 +205,8 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tomato-rice',
     categoryId: 'rice-dishes',
     name: 'Tomato Rice',
+    teluguName: 'టొమాటో రైస్',
+    description: 'Spiced South Indian tomato-tempered rice.',
     available: true,
   },
 ];

@@ -1,15 +1,22 @@
 ---
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WhatsAppConcierge from '../components/WhatsAppConcierge.astro';
 import heroMandiDesktop from '../assets/images/hero-mandi-desktop.jpg';
 import heroMandiMobile from '../assets/images/hero-mandi-mobile.jpg';
-import { BUSINESS, getMapAction, getWhatsAppHref } from '../data/business';
+import logoImg from '../assets/images/kakatiya-logo.png';
+import {
+  BUSINESS,
+  CULINARY_PILLARS,
+  RESTAURANT_FAQS,
+  getMapAction,
+  getWhatsAppHref,
+} from '../data/business';
 import { getCategoriesWithItems, getFeaturedDishes } from '../data/menu';
-import { buildRestaurantJsonLd } from '../lib/schema';
+import { buildFaqJsonLd, buildRestaurantJsonLd } from '../lib/schema';
 
 const siteOrigin = Astro.site ?? new URL('https://kakatiya-family-restaurant.pages.dev');
-const jsonLd = buildRestaurantJsonLd(siteOrigin);
+const jsonLd = [buildRestaurantJsonLd(siteOrigin), buildFaqJsonLd()];
 const featuredDishes = getFeaturedDishes();
 const categories = getCategoriesWithItems();
 const mapAction = getMapAction();
@@ -25,38 +32,45 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
 
 <BaseLayout
   title="Kakatiya Family Restaurant, Kadapa | Mandi & Andhra Favourites"
-  description="Hyderabadi and Arabian chicken mandi, Guntur chicken, Natukodi roast, and evening bajji near New Bus Stand area, Kadapa. Explore the menu, enquire on WhatsApp, or order on Swiggy."
+  description="Kakatiya Family Restaurant near New Bus Stand area, Kadapa — Hyderabadi and Arabian chicken mandi, Guntur chicken, Natukodi roast, chicken starters, and evening bajji. Explore the menu, enquire on WhatsApp, or order on Swiggy."
   pageKey="home"
   jsonLd={jsonLd}
 >
-  <!-- 1. Luxury Deep Peacock Teal Hero -->
+  <!-- 1. Luxury Deep Peacock Teal 3D Hero -->
   <section class="hero-jewel">
     <div class="container hero-jewel__grid">
       <div class="hero-jewel__copy">
         <p class="eyebrow">New Bus Stand area · Kadapa</p>
-        <h1 class="hero-jewel__title">Chicken Mandi &amp; Andhra Favourites</h1>
+        <h1 class="hero-jewel__title">
+          Chicken Mandi &amp; <em class="display-italic">Andhra Favourites</em>
+        </h1>
+        <p class="hero-jewel__telugu telugu" lang="te">{BUSINESS.teluguName}</p>
         <p class="hero-jewel__sub">
-          Explore the mandi, chicken roasts and evening bajji at Kakatiya Family Restaurant.
+          Explore Hyderabadi and Arabian mandi platters, fiery Andhra chicken roasts, and crisp
+          evening bajji at Kakatiya Family Restaurant.
         </p>
       </div>
 
-      <figure class="hero-jewel__media">
-        <div class="jewel-frame">
+      <figure class="hero-jewel__media stage-3d">
+        <div class="jewel-frame" data-tilt-3d data-tilt-max="3.5">
           <svg
-            class="jewel-frame__torana"
-            width="76"
-            height="14"
-            viewBox="0 0 76 14"
+            class="jewel-frame__torana tilt-float"
+            width="84"
+            height="16"
+            viewBox="0 0 84 16"
             fill="none"
             aria-hidden="true"
           >
             <path
-              d="M2 12H18V6H28V2H48V6H58V12H74"
+              d="M2 14H20V7H31V2H53V7H64V14H82"
               stroke="currentColor"
               stroke-width="1.6"
               stroke-linecap="square"
             />
           </svg>
+          <span class="jewel-frame__badge heritage-label tilt-float">
+            Hyderabadi · Andhra Kitchen
+          </span>
           <Picture
             src={heroMandiDesktop}
             widths={[560, 820, 1040]}
@@ -115,13 +129,15 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     </div>
   </section>
 
-  <!-- 2. Signature Plates Photography Grid (Warm Ivory) -->
+  <!-- 2. Signature Plates 3D Editorial Showcase (Warm Ivory) -->
   <section class="section" aria-labelledby="featured-heading">
     <div class="container">
       <div class="section-head">
         <div>
           <p class="eyebrow eyebrow--teal">Signature Plates</p>
-          <h2 id="featured-heading" class="section-head__title">From the Kakatiya menu</h2>
+          <h2 id="featured-heading" class="section-head__title">
+            From the <em class="display-italic">Kakatiya</em> menu
+          </h2>
         </div>
         <a href="/menu/" class="section-head__link">View menu →</a>
       </div>
@@ -129,7 +145,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
       <div class="plates-grid">
         {
           mandiFeature && (
-            <article class="plate-lead">
+            <article class="plate-lead stage-3d" data-tilt-3d data-tilt-max="2.2">
               {mandiFeature.photo && (
                 <a href={`/menu/#${mandiFeature.id}`} class="plate-lead__media">
                   <Picture
@@ -149,7 +165,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
               )}
               <div class="plate-lead__body">
                 <div class="plate-meta-row">
-                  <span class="plate-kicker">Mandi Platter</span>
+                  <span class="plate-kicker heritage-label">Mandi Platter</span>
                   {mandiFeature.dietary === 'non-veg' && (
                     <span class="dietary-tag dietary-tag--non-veg">
                       <span class="dietary-mark" aria-hidden="true" />
@@ -160,13 +176,15 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
                 <h3 class="plate-lead__name">
                   <a href={`/menu/#${mandiFeature.id}`}>{mandiFeature.name}</a>
                 </h3>
+                {mandiFeature.teluguName && (
+                  <p class="telugu plate-telugu" lang="te">{mandiFeature.teluguName}</p>
+                )}
                 {mandiFeature.serves && (
                   <p class="plate-serves">Serves {mandiFeature.serves}</p>
                 )}
-                <p class="plate-desc">
-                  Fragrant saffron basmati rice layered with spiced tandoori chicken, caramelized
-                  onions, cashews, and house mandi accompaniments.
-                </p>
+                {mandiFeature.description && (
+                  <p class="plate-desc">{mandiFeature.description}</p>
+                )}
               </div>
             </article>
           )
@@ -175,7 +193,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
         <div class="plates-stack">
           {
             roastFeatures.map((dish) => (
-              <article class="plate-card">
+              <article class="plate-card stage-3d" data-tilt-3d data-tilt-max="2.5">
                 {dish.photo && (
                   <a href={`/menu/#${dish.id}`} class="plate-card__media">
                     <Picture
@@ -205,7 +223,10 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
                   <h3 class="plate-card__name">
                     <a href={`/menu/#${dish.id}`}>{dish.name}</a>
                   </h3>
-                  {dish.serves && <p class="plate-serves">Serves {dish.serves}</p>}
+                  {dish.teluguName && (
+                    <p class="telugu plate-telugu" lang="te">{dish.teluguName}</p>
+                  )}
+                  {dish.description && <p class="plate-card__desc">{dish.description}</p>}
                   <a href={`/menu/#${dish.id}`} class="plate-card__cta">
                     View dish details →
                   </a>
@@ -220,10 +241,15 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
         bajjiFeature && (
           <article class="evening-strip">
             <div class="evening-strip__left">
-              <span class="plate-kicker">Evening Bites</span>
+              <span class="plate-kicker heritage-label">Evening Bites</span>
               <h3 class="evening-strip__name">
                 <a href={`/menu/#${bajjiFeature.id}`}>{bajjiFeature.name}</a>
               </h3>
+              {bajjiFeature.teluguName && (
+                <span class="telugu evening-strip__telugu" lang="te">
+                  {bajjiFeature.teluguName}
+                </span>
+              )}
               {bajjiFeature.dietary === 'veg' && (
                 <span class="dietary-tag dietary-tag--veg">
                   <span class="dietary-mark" aria-hidden="true" />
@@ -240,8 +266,57 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     </div>
   </section>
 
-  <!-- 3. Interactive Quick Menu Explorer (Warm Sand) -->
-  <section class="section section--sand" aria-labelledby="quick-menu-heading">
+  <!-- 3. 3D Culinary Heritage Medallion & Three Traditions (Warm Sand) -->
+  <section class="section section--sand" aria-labelledby="pillars-heading">
+    <div class="container heritage-grid">
+      <div class="heritage-showcase">
+        <div class="medallion-stage stage-3d">
+          <div class="medallion-3d" data-tilt-3d data-tilt-max="8">
+            <span class="medallion-ring medallion-ring--outer" aria-hidden="true" />
+            <span class="medallion-ring medallion-ring--inner" aria-hidden="true" />
+            <Image
+              src={logoImg}
+              alt={`${BUSINESS.name} heritage crest`}
+              width={240}
+              height={240}
+              class="medallion-3d__logo tilt-float"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <p class="eyebrow eyebrow--teal">Our Kitchen Craft</p>
+        <h2 id="pillars-heading" class="heritage-title">
+          Three culinary traditions on <em class="display-italic">one Kadapa table</em>
+        </h2>
+        <p class="heritage-intro">
+          Built around family dining in the New Bus Stand area of Kadapa, Kakatiya brings together
+          fragrant Arabian and Hyderabadi chicken mandi platters, bold Andhra chicken roasts, and
+          fresh evening bajji.
+        </p>
+      </div>
+
+      <ol class="pillars-list">
+        {
+          CULINARY_PILLARS.map((pillar) => (
+            <li class="pillar-card">
+              <span class="pillar-card__num heritage-label">{pillar.number}</span>
+              <div class="pillar-card__body">
+                <h3 class="pillar-card__title">{pillar.title}</h3>
+                <p class="pillar-card__sub">{pillar.subtitle}</p>
+                <p class="pillar-card__desc">{pillar.description}</p>
+                <a href={pillar.href} class="pillar-card__link">
+                  Browse dishes →
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Quick Menu Explorer (Warm Ivory) -->
+  <section class="section" aria-labelledby="quick-menu-heading">
     <div class="container">
       <div class="section-head">
         <div>
@@ -292,7 +367,14 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
             >
               <div class="quick-panel__head">
                 <div>
-                  <h3 class="quick-panel__title">{cat.name}</h3>
+                  <h3 class="quick-panel__title">
+                    {cat.name}
+                    {cat.teluguName && (
+                      <span class="telugu quick-panel__telugu" lang="te">
+                        {cat.teluguName}
+                      </span>
+                    )}
+                  </h3>
                   {cat.description && <p class="quick-panel__desc">{cat.description}</p>}
                 </div>
                 <a href={`/menu/#${cat.id}`} class="btn btn--secondary">
@@ -303,9 +385,16 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
               <ul class="quick-panel__list">
                 {cat.items.map((item) => (
                   <li class="quick-item">
-                    <a href={`/menu/#${item.id}`} class="quick-item__name">
-                      {item.name}
-                    </a>
+                    <div>
+                      <a href={`/menu/#${item.id}`} class="quick-item__name">
+                        {item.name}
+                      </a>
+                      {item.teluguName && (
+                        <span class="telugu quick-item__telugu" lang="te">
+                          {item.teluguName}
+                        </span>
+                      )}
+                    </div>
                     {item.dietary === 'veg' && (
                       <span class="dietary-tag dietary-tag--veg">
                         <span class="dietary-mark" aria-hidden="true" />
@@ -328,7 +417,34 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     </div>
   </section>
 
-  <!-- 4. Deep-Teal Visit & WhatsApp Concierge Section -->
+  <!-- 5. Local Visitor FAQ (Warm Sand, SEO FAQPage backed) -->
+  <section class="section section--sand" aria-labelledby="faq-heading">
+    <div class="container faq-layout">
+      <div class="faq-intro">
+        <p class="eyebrow eyebrow--teal">Visitor Guide</p>
+        <h2 id="faq-heading" class="faq-intro__title">
+          Frequently asked <em class="display-italic">questions</em>
+        </h2>
+        <p class="faq-intro__copy">
+          Quick answers for diners visiting Kakatiya Family Restaurant near New Bus Stand, Kadapa
+          or ordering online.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        {
+          RESTAURANT_FAQS.map((faq, index) => (
+            <details class="faq-item" open={index === 0}>
+              <summary class="faq-item__q">{faq.question}</summary>
+              <p class="faq-item__a">{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Deep-Teal Visit & WhatsApp Concierge Section -->
   <section class="visit-concierge" aria-labelledby="find-heading">
     <div class="container visit-concierge__grid">
       <div class="visit-concierge__location">
@@ -492,13 +608,13 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
   /* ================= 1. HERO JEWEL ================= */
   .hero-jewel {
     background: radial-gradient(
-        circle at 75% 35%,
-        rgba(184, 137, 55, 0.16) 0%,
-        rgba(7, 63, 61, 0) 58%
+        circle at 74% 38%,
+        rgba(184, 137, 55, 0.2) 0%,
+        rgba(7, 63, 61, 0) 60%
       ),
       linear-gradient(155deg, var(--color-teal-deep) 0%, var(--color-teal) 100%);
     color: var(--color-white);
-    padding-block: 1rem 1.75rem;
+    padding-block: 1rem 1.85rem;
     border-bottom: 2px solid var(--color-gold);
   }
 
@@ -510,40 +626,64 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
   }
 
   .hero-jewel__title {
-    margin-top: 0.4rem;
+    margin-top: 0.45rem;
     color: var(--color-ivory);
+  }
+
+  .hero-jewel__title em {
+    color: var(--color-gold-light);
+  }
+
+  .hero-jewel__telugu {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+    color: rgba(226, 190, 118, 0.92);
   }
 
   .hero-jewel__sub {
     margin-top: 0.5rem;
     max-width: 44ch;
-    color: rgba(255, 248, 238, 0.86);
-    font-size: 0.96rem;
-    line-height: 1.5;
+    color: rgba(255, 248, 238, 0.88);
+    font-size: 0.97rem;
+    line-height: 1.52;
   }
 
   .hero-jewel__media {
-    margin: 0.35rem 0 0;
+    margin: 0.5rem 0 0;
   }
 
   .jewel-frame {
     position: relative;
-    border: 1.5px solid rgba(184, 137, 55, 0.8);
+    border: 1.5px solid rgba(184, 137, 55, 0.82);
     border-radius: 2rem 2rem var(--radius-md) var(--radius-md);
-    box-shadow: var(--shadow-photo);
+    box-shadow: var(--shadow-3d);
     background-color: var(--color-teal-deep);
   }
 
   .jewel-frame__torana {
     position: absolute;
-    top: -12px;
+    top: -13px;
     left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
+    transform: translateX(-50%) translateZ(26px);
+    z-index: 3;
     color: var(--color-gold-light);
     background-color: var(--color-teal-deep);
-    padding-inline: 0.4rem;
+    padding-inline: 0.45rem;
     border-radius: 0.2rem;
+  }
+
+  .jewel-frame__badge {
+    position: absolute;
+    left: 0.85rem;
+    bottom: 0.85rem;
+    z-index: 3;
+    padding: 0.32rem 0.78rem;
+    border-radius: 999px;
+    background-color: rgba(4, 41, 39, 0.86);
+    border: 1px solid rgba(226, 190, 118, 0.55);
+    color: var(--color-gold-light);
+    font-size: 0.66rem;
+    backdrop-filter: blur(8px);
   }
 
   .jewel-frame__img {
@@ -563,7 +703,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
   }
 
   .hero-jewel__caption {
-    margin-top: 0.4rem;
+    margin-top: 0.42rem;
     font-size: 0.76rem;
     color: rgba(255, 248, 238, 0.7);
     text-align: right;
@@ -599,9 +739,9 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     }
 
     .hero-jewel__grid {
-      grid-template-columns: minmax(20rem, 0.68fr) 1fr;
+      grid-template-columns: minmax(21rem, 0.7fr) 1fr;
       grid-template-rows: auto auto;
-      column-gap: clamp(2rem, 4vw, 3.5rem);
+      column-gap: clamp(2rem, 4vw, 3.75rem);
       row-gap: 1.75rem;
     }
 
@@ -643,7 +783,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
 
     .hero-jewel__sub {
       margin-top: 0.85rem;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       line-height: 1.6;
     }
   }
@@ -655,7 +795,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     align-items: flex-end;
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.85rem;
   }
 
   .section-head__title {
@@ -716,12 +856,12 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 320ms ease;
+    transition: transform 360ms ease;
   }
 
   .plate-lead:hover .plate-img,
   .plate-card:hover .plate-img {
-    transform: scale(1.03);
+    transform: scale(1.04);
   }
 
   .plate-tag {
@@ -730,18 +870,17 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     bottom: 0.65rem;
     padding: 0.22rem 0.55rem;
     border-radius: 999px;
-    background-color: rgba(4, 41, 39, 0.82);
+    background-color: rgba(4, 41, 39, 0.84);
     color: var(--color-ivory);
     font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
   }
 
   .plate-lead__body {
-    padding: 1.4rem 1.5rem 1.6rem;
+    padding: 1.4rem 1.5rem 1.65rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .plate-meta-row {
@@ -752,15 +891,12 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
   }
 
   .plate-kicker {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 0.72rem;
     color: var(--color-tamarind);
   }
 
   .plate-lead__name {
-    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
   }
 
   .plate-lead__name a,
@@ -775,6 +911,11 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
   .evening-strip__name a:hover {
     text-decoration: underline;
     text-decoration-color: var(--color-gold);
+  }
+
+  .plate-telugu {
+    font-size: 0.92rem;
+    color: var(--color-charcoal-muted);
   }
 
   .plate-serves {
@@ -805,12 +946,12 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
 
   @media (min-width: 560px) {
     .plate-card {
-      grid-template-columns: 0.95fr 1.05fr;
+      grid-template-columns: 0.92fr 1.08fr;
     }
 
     .plate-card__media {
       aspect-ratio: auto;
-      min-height: 11.5rem;
+      min-height: 12.25rem;
     }
   }
 
@@ -819,11 +960,16 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.35rem;
   }
 
   .plate-card__name {
-    font-size: 1.35rem;
+    font-size: 1.52rem;
+  }
+
+  .plate-card__desc {
+    font-size: 0.9rem;
+    color: var(--color-charcoal-muted);
   }
 
   .plate-card__cta {
@@ -856,11 +1002,16 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem 1.15rem;
+    gap: 0.45rem 1rem;
   }
 
   .evening-strip__name {
-    font-size: 1.28rem;
+    font-size: 1.45rem;
+  }
+
+  .evening-strip__telugu {
+    font-size: 0.92rem;
+    color: var(--color-charcoal-muted);
   }
 
   .evening-strip__link {
@@ -874,7 +1025,137 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     text-decoration: underline;
   }
 
-  /* ================= 3. INTERACTIVE MENU PREVIEW ================= */
+  /* ================= 3. 3D HERITAGE & CULINARY PILLARS ================= */
+  .heritage-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .heritage-grid {
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 3.5rem;
+    }
+  }
+
+  .medallion-stage {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  .medallion-3d {
+    position: relative;
+    width: 11.5rem;
+    height: 11.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(7, 63, 61, 0.08) 0%, transparent 72%);
+  }
+
+  .medallion-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .medallion-ring--outer {
+    inset: 0;
+    border: 1.5px dashed rgba(184, 137, 55, 0.72);
+    animation: slowOrbit 36s linear infinite;
+  }
+
+  .medallion-ring--inner {
+    inset: 0.65rem;
+    border: 1px solid rgba(7, 63, 61, 0.25);
+  }
+
+  .medallion-3d__logo {
+    width: 8.75rem;
+    height: 8.75rem;
+    border-radius: 50%;
+    box-shadow: 0 18px 36px rgba(7, 63, 61, 0.24);
+  }
+
+  @keyframes slowOrbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .heritage-title {
+    margin-top: 0.45rem;
+  }
+
+  .heritage-intro {
+    margin-top: 0.75rem;
+    max-width: 44ch;
+    color: var(--color-charcoal-muted);
+  }
+
+  .pillars-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .pillar-card {
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-sand-border);
+    border-left: 3px solid var(--color-gold);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.4rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1.25rem;
+    align-items: start;
+    box-shadow: var(--shadow-card);
+  }
+
+  .pillar-card__num {
+    font-size: 1rem;
+    color: var(--color-gold);
+    padding-top: 0.2rem;
+  }
+
+  .pillar-card__title {
+    font-size: 1.48rem;
+  }
+
+  .pillar-card__sub {
+    margin-top: 0.18rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-tamarind);
+  }
+
+  .pillar-card__desc {
+    margin-top: 0.45rem;
+    font-size: 0.95rem;
+    color: var(--color-charcoal-muted);
+  }
+
+  .pillar-card__link {
+    display: inline-block;
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-teal);
+    text-decoration: none;
+  }
+
+  .pillar-card__link:hover {
+    text-decoration: underline;
+  }
+
+  /* ================= 4. INTERACTIVE MENU PREVIEW ================= */
   .quick-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -887,7 +1168,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     padding: 0.45rem 1.05rem;
     border-radius: 999px;
     border: 1px solid var(--color-sand-border);
-    background-color: var(--color-ivory);
+    background-color: var(--color-white);
     color: var(--color-charcoal);
     font-family: var(--font-sans);
     font-size: 0.9rem;
@@ -908,11 +1189,12 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
   }
 
   .quick-panel {
-    background-color: var(--color-ivory);
+    background-color: var(--color-white);
     border: 1px solid var(--color-sand-border);
     border-top: 2px solid var(--color-gold);
     border-radius: var(--radius-md);
     padding: clamp(1.25rem, 3vw, 2rem);
+    box-shadow: var(--shadow-card);
   }
 
   .quick-panel__head {
@@ -923,6 +1205,14 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     gap: 0.85rem 1.5rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--color-sand-border);
+  }
+
+  .quick-panel__telugu {
+    margin-left: 0.65rem;
+    font-family: var(--font-telugu);
+    font-size: 0.98rem;
+    font-weight: 400;
+    color: var(--color-charcoal-muted);
   }
 
   .quick-panel__desc {
@@ -936,7 +1226,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     gap: 0.75rem 2rem;
     padding-top: 1rem;
   }
@@ -946,11 +1236,12 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-block: 0.55rem;
+    padding-block: 0.6rem;
     border-bottom: 1px dashed var(--color-sand-border);
   }
 
   .quick-item__name {
+    display: block;
     font-weight: 700;
     font-size: 1.02rem;
     color: var(--color-charcoal);
@@ -962,7 +1253,68 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     text-decoration: underline;
   }
 
-  /* ================= 4. VISIT & WHATSAPP CONCIERGE ================= */
+  .quick-item__telugu {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--color-charcoal-muted);
+  }
+
+  /* ================= 5. FAQ SECTION ================= */
+  .faq-layout {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (min-width: 860px) {
+    .faq-layout {
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 3.5rem;
+    }
+  }
+
+  .faq-intro__title {
+    margin-top: 0.45rem;
+  }
+
+  .faq-intro__copy {
+    margin-top: 0.65rem;
+    max-width: 38ch;
+    color: var(--color-charcoal-muted);
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .faq-item {
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-sand-border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq-item[open] {
+    border-color: var(--color-gold);
+  }
+
+  .faq-item__q {
+    font-weight: 700;
+    font-size: 1.03rem;
+    color: var(--color-teal);
+    cursor: pointer;
+    list-style-position: inside;
+  }
+
+  .faq-item__a {
+    margin-top: 0.65rem;
+    color: var(--color-charcoal-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  /* ================= 6. VISIT & WHATSAPP CONCIERGE ================= */
   .visit-concierge {
     background-color: var(--color-teal);
     color: var(--color-white);
@@ -1077,7 +1429,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
 
   .visit-concierge__wa-title {
     color: var(--color-ivory);
-    font-size: 1.45rem;
+    font-size: 1.65rem;
   }
 
   .visit-concierge__wa-sub {

@@ -9,7 +9,7 @@ interface Props {
   title: string;
   description: string;
   pageKey: 'home' | 'menu' | 'visit';
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const { title, description, pageKey, jsonLd } = Astro.props;
@@ -23,6 +23,7 @@ const isPreview =
   (Boolean(process.env.CF_PAGES_BRANCH) && process.env.CF_PAGES_BRANCH !== 'main');
 
 const gaId = BUSINESS.analytics.gaMeasurementId;
+const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 ---
 
 <!doctype html>
@@ -32,10 +33,15 @@ const gaId = BUSINESS.analytics.gaMeasurementId;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content="Kakatiya Family Restaurant, Kadapa, Chicken Mandi Kadapa, Tandoori Chicken Mandi, Guntur Chicken, Natukodi Roast, New Bus Stand Kadapa, Hyderabadi Mandi Kadapa, Andhra Chicken Kadapa" />
     <meta name="theme-color" content="#073F3D" />
     <link rel="canonical" href={canonicalUrl} />
 
-    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    {isPreview ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+    )}
 
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -61,9 +67,9 @@ const gaId = BUSINESS.analytics.gaMeasurementId;
     <meta name="twitter:image" content={ogImageUrl} />
 
     {
-      jsonLd && (
-        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-      )
+      schemas.map((schemaObj) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schemaObj)} />
+      ))
     }
 
     {
@@ -96,8 +102,7 @@ const gaId = BUSINESS.analytics.gaMeasurementId;
     <MobileActionBar currentPath={currentPath} pageKey={pageKey} />
 
     <script is:inline>
-      // Lightweight intent-signal hook for Call, Map, and Swiggy taps.
-      // Links remain native <a> elements and always navigate even if JS or analytics is blocked.
+      // Lightweight intent-signal hook for Call, WhatsApp, Map, and Swiggy taps.
       document.addEventListener(
         'click',
         function (ev) {
@@ -122,6 +127,29 @@ const gaId = BUSINESS.analytics.gaMeasurementId;
         },
         { passive: true }
       );
+
+      // Subtle GPU-accelerated 3D pointer perspective tilt for desktop pointers.
+      (function () {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var finePointer = window.matchMedia('(pointer: fine)').matches;
+        if (reduced || !finePointer) return;
+
+        document.querySelectorAll('[data-tilt-3d]').forEach(function (el) {
+          var maxTilt = parseFloat(el.getAttribute('data-tilt-max') || '4');
+          el.addEventListener('pointermove', function (e) {
+            var rect = el.getBoundingClientRect();
+            var px = (e.clientX - rect.left) / rect.width - 0.5;
+            var py = (e.clientY - rect.top) / rect.height - 0.5;
+            var rx = (-py * maxTilt * 2).toFixed(2);
+            var ry = (px * maxTilt * 2).toFixed(2);
+            el.style.transform =
+              'perspective(1200px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateZ(4px)';
+          });
+          el.addEventListener('pointerleave', function () {
+            el.style.transform = '';
+          });
+        });
+      })();
     </script>
   </body>
 </html>

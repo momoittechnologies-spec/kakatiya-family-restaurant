@@ -1,9 +1,6 @@
 /**
- * Central business configuration for Kakatiya Family Restaurant.
- *
- * Edit this file to publish confirmed dine-in hours, full visitor address,
- * nearest landmark, direct Google Maps directions URL, WhatsApp presets,
- * or verified entrance & gallery photographs.
+ * Central business configuration, culinary pillars, FAQs, and attribution
+ * for Kakatiya Family Restaurant, Kadapa.
  */
 
 export interface GalleryItem {
@@ -21,8 +18,22 @@ export interface WhatsAppIntentPreset {
   message: string;
 }
 
+export interface CulinaryPillar {
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  href: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface BusinessConfig {
   name: string;
+  teluguName: string;
   shortName: string;
   locality: string;
   city: string;
@@ -34,20 +45,12 @@ export interface BusinessConfig {
   links: {
     swiggy: string;
     instagram: string;
-    /** Supplied Google Business / Search listing link */
     googleListing: string;
-    /**
-     * Direct Google Maps directions URL.
-     * Leave empty until verified to open directions to the exact Kadapa outlet.
-     */
     googleDirections: string;
   };
   address: {
-    /** Publicly listed address kept here for owner review before publishing on-site. */
     listedForOwnerReview: string;
-    /** Confirmed visitor address string once verified by the owner. */
     confirmedVisitorAddress: string;
-    /** Short arrival landmark for visitors arriving by bike, auto, or car. */
     nearestLandmark: string;
   };
   hours: {
@@ -60,10 +63,6 @@ export interface BusinessConfig {
     prefilledMessage: string;
     presets: WhatsAppIntentPreset[];
   };
-  /**
-   * Hero dish photograph metadata.
-   * Update `isIllustrative` and `caption` once an owner-supplied photo is placed.
-   */
   heroPhoto: {
     isIllustrative: boolean;
     caption: string;
@@ -75,6 +74,11 @@ export interface BusinessConfig {
     caption: string;
   } | null;
   gallery: GalleryItem[];
+  poweredBy: {
+    label: string;
+    name: string;
+    url: string;
+  };
   analytics: {
     gaMeasurementId: string;
   };
@@ -82,13 +86,14 @@ export interface BusinessConfig {
 
 export const BUSINESS: BusinessConfig = {
   name: 'Kakatiya Family Restaurant',
+  teluguName: 'కాకతీయ ఫ్యామిలీ రెస్టారెంట్',
   shortName: 'Kakatiya',
   locality: 'New Bus Stand area',
   city: 'Kadapa',
   state: 'Andhra Pradesh',
   prominentLocation: 'New Bus Stand area, Kadapa',
   cuisineSummary:
-    'Hyderabadi and Arabian chicken mandi alongside fiery Andhra chicken roasts and evening bajji.',
+    'Hyderabadi and Arabian chicken mandi alongside fiery Andhra chicken roasts, chicken starters, and evening bajji.',
   phoneDisplay: '+91 95505 22214',
   phoneHref: 'tel:+919550522214',
   links: {
@@ -147,10 +152,65 @@ export const BUSINESS: BusinessConfig = {
   },
   entrancePhoto: null,
   gallery: [],
+  poweredBy: {
+    label: 'Powered by',
+    name: 'MOMO IT TECHNOLOGIES',
+    url: 'https://www.momoittechnologies.com',
+  },
   analytics: {
     gaMeasurementId: import.meta.env.PUBLIC_GA_ID || '',
   },
 };
+
+export const CULINARY_PILLARS: CulinaryPillar[] = [
+  {
+    number: '01',
+    title: 'Hyderabadi & Arabian Mandi',
+    subtitle: 'Tandoori, Grill & Broasted Chicken Mandi',
+    description:
+      'Long-grain fragrant basmati rice layered with spiced, roasted, or broasted chicken and accompaniments—crafted for unhurried family sharing around a single platter.',
+    href: '/menu/#mandi',
+  },
+  {
+    number: '02',
+    title: 'Fiery Andhra Chicken Kitchen',
+    subtitle: 'Guntur Chicken, Natukodi Roast & Starters',
+    description:
+      'Bold regional Andhra flavours—from red-chilli Guntur Chicken and Andhra Chilli Chicken to pepper-crusted Natukodi Roast, Chicken 65, Royal Chicken, and Chicken Dilruba.',
+    href: '/menu/#andhra-chicken',
+  },
+  {
+    number: '03',
+    title: 'Evening Bites & Comfort Rice',
+    subtitle: 'Aratikaya Bajji, Mirpakaya Bajji & Tomato Rice',
+    description:
+      'Crisp, hot plantain and chilli bajji paired with comforting Tomato Rice—giving families and evening visitors near New Bus Stand, Kadapa plenty of choice across appetites.',
+    href: '/menu/#evening-bites',
+  },
+];
+
+export const RESTAURANT_FAQS: FaqItem[] = [
+  {
+    question: 'What food does Kakatiya Family Restaurant serve in Kadapa?',
+    answer:
+      'Kakatiya Family Restaurant serves Hyderabadi and Arabian chicken mandi (Grill, Tandoori, and Broasted Chicken Mandi), Andhra chicken dishes (Guntur Chicken, Andhra Chilli Chicken, Natukodi Roast), chicken starters (Chicken 65, Royal Chicken, Chicken Dilruba), evening bites (Aratikaya Bajji, Mirpakaya Bajji), and Tomato Rice.',
+  },
+  {
+    question: 'Where is Kakatiya Family Restaurant located?',
+    answer:
+      'The restaurant is located in the New Bus Stand area, Kadapa, Andhra Pradesh. Visitors can open the Google listing directly from the Home or Visit Us page or call +91 95505 22214 for landmark help.',
+  },
+  {
+    question: 'How can families check today’s menu, seating, or mandi portions?',
+    answer:
+      'You can call +91 95505 22214 in one tap or message Kakatiya Family Restaurant directly on WhatsApp using our pre-filled Menu, Family Seating, or Chicken Mandi enquiry buttons.',
+  },
+  {
+    question: 'Can we order Kakatiya Family Restaurant food online in Kadapa?',
+    answer:
+      'Yes. Delivery is available through the official Kakatiya Family Restaurant outlet on Swiggy for New Bus Stand area, Kadapa, where live delivery menu items and prices are listed.',
+  },
+];
 
 export function getMapAction(business: BusinessConfig = BUSINESS) {
   const hasVerifiedDirections = Boolean(business.links.googleDirections.trim());
