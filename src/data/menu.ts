@@ -89,7 +89,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tandoori-chicken-mandi',
     categoryId: 'mandi',
     name: 'Tandoori Chicken Mandi',
-    teluguName: 'తాండూరి చికెన్ మండి',
+    teluguName: 'తందూరి చికెన్ మండి',
     description:
       'Tandoori-spiced roasted chicken layered over aromatic saffron basmati mandi rice with traditional accompaniments.',
     dietary: 'non-veg',
