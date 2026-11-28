@@ -37,7 +37,6 @@ const isActive = (href: string) => {
         loading="eager"
         decoding="sync"
       />
-      <span class="brand__sub">{BUSINESS.city}</span>
     </a>
 
     <!-- Mobile App Quick Map Icon Button -->
@@ -169,8 +168,7 @@ const isActive = (href: string) => {
 
   .brand {
     display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     text-decoration: none;
     min-width: 0;
     flex-shrink: 1;
@@ -180,18 +178,6 @@ const isActive = (href: string) => {
     width: min(100%, 16.25rem);
     height: auto;
     display: block;
-  }
-
-  .brand__sub {
-    font-family: var(--font-heritage);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-gold);
-    padding-left: 18.4%;
-    margin-top: -0.35rem;
-    line-height: 1;
   }
 
   .header-map-pill {
@@ -266,11 +252,6 @@ const isActive = (href: string) => {
     .brand__lockup {
       width: min(100%, 18.25rem);
     }
-
-    .brand__sub {
-      font-size: 0.68rem;
-      margin-top: -0.42rem;
-    }
   }
 
   @media (min-width: 820px) {
@@ -286,12 +267,6 @@ const isActive = (href: string) => {
 
     .brand__lockup {
       width: clamp(17.5rem, 23vw, 20.5rem);
-    }
-
-    .brand__sub {
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      margin-top: -0.48rem;
     }
 
     .header-map-pill {
