@@ -1,0 +1,24 @@
+{
+  "name": "kakatiya-family-restaurant",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first website for Kakatiya Family Restaurant, New Bus Stand area, Kadapa, Andhra Pradesh.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "build:only": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/sitemap": "^3.4.2",
+    "@fontsource/dm-sans": "^5.2.5",
+    "@fontsource/dm-serif-text": "^5.2.5",
+    "@fontsource/noto-sans-telugu": "^5.2.5",
+    "astro": "^5.16.0",
+    "typescript": "^5.8.0"
+  }
+}
