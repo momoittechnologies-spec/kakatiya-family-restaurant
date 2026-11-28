@@ -1,0 +1,146 @@
+---
+interface MarqueeEntry {
+  text: string;
+  accent?: boolean;
+}
+
+const entries: MarqueeEntry[] = [
+  { text: 'Tandoori Chicken Mandi', accent: true },
+  { text: 'Railway Station Road · Kadapa' },
+  { text: 'Guntur Chicken', accent: true },
+  { text: 'Natukodi Roast' },
+  { text: 'Grill & Broasted Mandi', accent: true },
+  { text: 'Aratikaya Bajji · Evening Bites' },
+  { text: 'Chicken 65 · Royal Chicken', accent: true },
+  { text: 'Family Dining · Call +91 95505 22214' },
+];
+---
+
+<section class="marquee-band" aria-label="Kakatiya culinary highlights">
+  <div class="marquee-viewport">
+    <div class="marquee-track">
+      <ul class="marquee-group">
+        {
+          entries.map((item) => (
+            <li class:list={['marquee-item', { 'marquee-item--accent': item.accent }]}>
+              <span class="marquee-dot" aria-hidden="true">✦</span>
+              <span>{item.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="marquee-group" aria-hidden="true">
+        {
+          entries.map((item) => (
+            <li class:list={['marquee-item', { 'marquee-item--accent': item.accent }]}>
+              <span class="marquee-dot">✦</span>
+              <span>{item.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee-band {
+    background-color: var(--color-sand);
+    border-bottom: 1px solid var(--color-sand-border);
+    overflow: hidden;
+    padding-block: 0.78rem;
+    position: relative;
+  }
+
+  .marquee-viewport {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: kakatiyaMarquee 38s linear infinite;
+  }
+
+  .marquee-band:hover .marquee-track,
+  .marquee-band:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee-group {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    padding-right: 1.15rem;
+    white-space: nowrap;
+    font-family: var(--font-heritage);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-teal);
+  }
+
+  .marquee-item--accent {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.24rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--color-teal-deep);
+  }
+
+  .marquee-dot {
+    color: var(--color-gold);
+    font-size: 0.78rem;
+    font-style: normal;
+  }
+
+  @keyframes kakatiyaMarquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .marquee-group[aria-hidden='true'] {
+      display: none;
+    }
+
+    .marquee-group {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem 0.5rem;
+    }
+  }
+</style>

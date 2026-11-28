@@ -1,6 +1,7 @@
 ---
 import { Image, Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CulinaryMarquee from '../components/CulinaryMarquee.astro';
 import WhatsAppConcierge from '../components/WhatsAppConcierge.astro';
 import heroMandiDesktop from '../assets/images/hero-mandi-desktop.jpg';
 import heroMandiMobile from '../assets/images/hero-mandi-mobile.jpg';
@@ -128,6 +129,9 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
       </div>
     </div>
   </section>
+
+  <!-- Editorial Culinary Marquee -->
+  <CulinaryMarquee />
 
   <!-- 2. Signature Plates 3D Editorial Showcase (Warm Ivory) -->
   <section class="section" aria-labelledby="featured-heading">
