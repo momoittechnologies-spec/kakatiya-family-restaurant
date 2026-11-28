@@ -1,7 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import heroMandiImg from '../assets/images/hero-mandi-preview.jpg';
+import heroMandiDesktop from '../assets/images/hero-mandi-desktop.jpg';
+import heroMandiMobile from '../assets/images/hero-mandi-mobile.jpg';
 import { BUSINESS, getMapAction } from '../data/business';
 import { getFeaturedDishes } from '../data/menu';
 import { buildRestaurantJsonLd } from '../lib/schema';
@@ -11,143 +12,204 @@ const jsonLd = buildRestaurantJsonLd(siteOrigin);
 const featuredDishes = getFeaturedDishes();
 const mapAction = getMapAction();
 const hasGallery = BUSINESS.gallery.length > 0;
+
+const mandiFeature = featuredDishes.find((d) => d.id === 'tandoori-chicken-mandi');
+const roastFeatures = featuredDishes.filter(
+  (d) => d.id === 'guntur-chicken' || d.id === 'natukodi-roast'
+);
+const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
 ---
 
 <BaseLayout
   title="Kakatiya Family Restaurant, Kadapa | Mandi & Andhra Favourites"
-  description="Hyderabadi and Arabian chicken mandi, Andhra chicken dishes, and evening bites near New Bus Stand area, Kadapa. Explore the menu, call directly, or order on Swiggy."
+  description="Hyderabadi and Arabian chicken mandi, Andhra chicken roasts, and evening bajji near New Bus Stand area, Kadapa. Explore the menu, call directly, or order on Swiggy."
   pageKey="home"
   jsonLd={jsonLd}
 >
-  <!-- Hero Section -->
+  <!-- Hero Composition -->
   <section class="hero">
-    <div class="container hero__grid">
-      <div class="hero__content">
+    <div class="container hero__layout">
+      <div class="hero__copy-block">
         <p class="eyebrow">New Bus Stand area · Kadapa</p>
-        <h1 class="hero__title">Chicken Mandi &amp; Andhra Favourites in Kadapa</h1>
-        <p class="hero__copy">
-          From tandoori chicken mandi to Guntur chicken and evening bajji, explore the menu at
-          Kakatiya Family Restaurant.
-        </p>
-        <div class="hero__actions">
-          <a href="/menu/" class="btn btn--primary">Explore Menu</a>
-          <a
-            href={BUSINESS.phoneHref}
-            class="btn btn--secondary"
-            data-track-event="call_click"
-            data-track-page="home"
-            data-track-placement="hero"
-          >
-            Call Restaurant
-          </a>
-        </div>
-        <p class="hero__delivery-note">
-          Prefer home delivery?
-          <a
-            href={BUSINESS.links.swiggy}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track-event="swiggy_click"
-            data-track-page="home"
-            data-track-placement="hero"
-          >
-            Order on Swiggy
-          </a>
+        <h1 class="hero__title">Chicken Mandi &amp; Andhra Favourites</h1>
+        <p class="hero__subtitle">
+          Explore the mandi, chicken roasts and evening bajji at Kakatiya Family Restaurant.
         </p>
       </div>
 
-      <figure class="hero__figure">
-        <div class="gateway-frame">
+      <figure class="hero__media">
+        <div class="hero-frame">
+          <svg
+            class="hero-frame__crest"
+            width="64"
+            height="14"
+            viewBox="0 0 64 14"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 12H14V6H22V2H42V6H50V12H62"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="square"
+            />
+          </svg>
           <Picture
-            src={heroMandiImg}
-            widths={[480, 760, 1120]}
-            sizes="(max-width: 767px) 92vw, 48vw"
+            src={heroMandiDesktop}
+            widths={[560, 820, 1040]}
+            sizes="(min-width: 860px) 58vw, 1px"
             formats={['avif', 'webp']}
-            alt="Illustrative chicken mandi platter with saffron basmati rice, spiced grilled chicken, caramelized onions, cashews, and accompaniments"
-            class="gateway-frame__img"
+            alt={BUSINESS.heroPhoto.alt}
+            class="hero-frame__img hero-frame__img--desktop"
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+          />
+          <Picture
+            src={heroMandiMobile}
+            widths={[380, 620, 935]}
+            sizes="(max-width: 859px) 94vw, 1px"
+            formats={['avif', 'webp']}
+            alt={BUSINESS.heroPhoto.alt}
+            class="hero-frame__img hero-frame__img--mobile"
             loading="eager"
             fetchpriority="high"
             decoding="sync"
           />
         </div>
-        <figcaption class="hero__caption">
-          Illustrative dish preview: chicken mandi platter with basmati rice and accompaniments.
-        </figcaption>
+        <figcaption class="hero__caption">{BUSINESS.heroPhoto.caption}</figcaption>
       </figure>
+
+      <div class="hero__actions">
+        <a href="/menu/" class="btn btn--primary">Explore Menu</a>
+        <a
+          href={BUSINESS.links.swiggy}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero__swiggy-link"
+          data-track-event="swiggy_click"
+          data-track-page="home"
+          data-track-placement="hero"
+        >
+          Order on Swiggy
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Featured Dishes -->
+  <!-- Asymmetric Editorial Dish Showcase -->
   <section class="section section--sand" aria-labelledby="featured-heading">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Signature highlights</p>
-          <h2 id="featured-heading">What’s on the menu</h2>
-        </div>
-        <a href="/menu/" class="section-head__link">View full Menu Highlights →</a>
+      <div class="dish-section-head">
+        <h2 id="featured-heading">From the Kakatiya menu</h2>
+        <a href="/menu/" class="dish-section-head__link">View menu</a>
       </div>
 
-      <div class="featured-grid">
+      <div class="dish-showcase">
         {
-          featuredDishes.map((dish, index) => (
-            <article class:list={['featured-card', { 'featured-card--mandi': index === 0 }]}>
-              <div class="featured-card__body">
-                <p class="featured-card__category">{dish.categoryName}</p>
-                <h3 class="featured-card__name">
-                  {dish.name}
-                  {dish.teluguName && (
-                    <span class="telugu featured-card__telugu" lang="te">
-                      {dish.teluguName}
-                    </span>
-                  )}
+          mandiFeature && (
+            <article class="dish-lead">
+              <p class="dish-lead__kicker">Mandi platter</p>
+              <h3 class="dish-lead__name">
+                <a href={`/menu/#${mandiFeature.id}`}>{mandiFeature.name}</a>
+              </h3>
+              {mandiFeature.teluguName && (
+                <p class="telugu dish-lead__telugu" lang="te">
+                  {mandiFeature.teluguName}
+                </p>
+              )}
+              {mandiFeature.serves && (
+                <p class="dish-lead__serves">Serves {mandiFeature.serves}</p>
+              )}
+              {mandiFeature.description && (
+                <p class="dish-lead__desc">{mandiFeature.description}</p>
+              )}
+              <p class="dish-lead__note">
+                Slow-spiced rice and roasted chicken served platter-style for sharing at the table.
+              </p>
+            </article>
+          )
+        }
+
+        <div class="dish-pair">
+          {
+            roastFeatures.map((dish) => (
+              <article class="dish-entry">
+                <h3 class="dish-entry__name">
+                  <a href={`/menu/#${dish.id}`}>{dish.name}</a>
                 </h3>
+                {dish.teluguName && (
+                  <p class="telugu dish-entry__telugu" lang="te">
+                    {dish.teluguName}
+                  </p>
+                )}
                 {dish.serves && (
-                  <p class="featured-card__serves">Serves: {dish.serves}</p>
+                  <p class="dish-entry__meta">Serves {dish.serves}</p>
                 )}
                 {dish.description && (
-                  <p class="featured-card__desc">{dish.description}</p>
+                  <p class="dish-entry__desc">{dish.description}</p>
                 )}
-              </div>
-              <a href={`/menu/#${dish.id}`} class="featured-card__link">
-                See in {dish.categoryName} →
-              </a>
+              </article>
+            ))
+          }
+        </div>
+
+        {
+          bajjiFeature && (
+            <article class="dish-evening">
+              <span class="dish-evening__label">Evening bites</span>
+              <h3 class="dish-evening__name">
+                <a href={`/menu/#${bajjiFeature.id}`}>{bajjiFeature.name}</a>
+              </h3>
+              {bajjiFeature.dietary === 'veg' && (
+                <span class="dietary-tag dietary-tag--veg">
+                  <span class="dietary-mark" aria-hidden="true" />
+                  <span>Vegetarian</span>
+                </span>
+              )}
             </article>
-          ))
+          )
         }
       </div>
     </div>
   </section>
 
-  <!-- Location Section -->
-  <section class="section" aria-labelledby="location-heading">
-    <div class="container location-grid">
-      <div class="location-card">
-        <p class="eyebrow">Dine-in &amp; Pickup</p>
-        <h2 id="location-heading" class="location-card__title">Visit Kakatiya in Kadapa</h2>
-        <p class="location-card__locality">{BUSINESS.prominentLocation}</p>
+  <!-- Deep-Teal Visit Section -->
+  <section class="visit-band" aria-labelledby="find-heading">
+    <div class="container visit-band__grid">
+      <div class="visit-band__content">
+        <p class="visit-band__eyebrow">Kadapa</p>
+        <h2 id="find-heading" class="visit-band__title">Find Kakatiya in Kadapa</h2>
 
-        {
-          BUSINESS.address.confirmedVisitorAddress && (
-            <p class="location-card__address">{BUSINESS.address.confirmedVisitorAddress}</p>
-          )
-        }
+        <div class="visit-band__immediate">
+          <p class="visit-band__locality">{BUSINESS.prominentLocation}</p>
+          {
+            BUSINESS.address.nearestLandmark && (
+              <p class="visit-band__landmark">{BUSINESS.address.nearestLandmark}</p>
+            )
+          }
+          <div class="visit-band__map-wrap">
+            <a
+              href={mapAction.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--on-teal"
+              data-track-event="map_click"
+              data-track-page="home"
+              data-track-placement="location_section"
+            >
+              {mapAction.label}
+            </a>
+          </div>
+        </div>
 
-        {
-          BUSINESS.address.nearestLandmark && (
-            <p class="location-card__landmark">
-              <strong>Landmark:</strong> {BUSINESS.address.nearestLandmark}
-            </p>
-          )
-        }
-
-        <dl class="location-facts">
-          <div class="location-facts__row">
-            <dt>Phone</dt>
+        <dl class="visit-band__facts">
+          <div>
+            <dt>Call for family seating or menu</dt>
             <dd>
               <a
                 href={BUSINESS.phoneHref}
-                class="location-facts__phone"
+                class="visit-band__phone"
                 data-track-event="call_click"
                 data-track-page="home"
                 data-track-placement="location_section"
@@ -157,55 +219,49 @@ const hasGallery = BUSINESS.gallery.length > 0;
             </dd>
           </div>
           {
+            BUSINESS.address.confirmedVisitorAddress && (
+              <div>
+                <dt>Address</dt>
+                <dd>{BUSINESS.address.confirmedVisitorAddress}</dd>
+              </div>
+            )
+          }
+          {
             BUSINESS.hours.dineIn && (
-              <div class="location-facts__row">
-                <dt>Dine-in hours</dt>
+              <div>
+                <dt>Hours</dt>
                 <dd>{BUSINESS.hours.dineIn}</dd>
               </div>
             )
           }
         </dl>
 
-        <div class="location-actions">
-          <a
-            href={mapAction.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--primary"
-            data-track-event="map_click"
-            data-track-page="home"
-            data-track-placement="location_section"
-          >
-            {mapAction.label}
-          </a>
+        <div class="visit-band__secondary">
           <a
             href={BUSINESS.links.swiggy}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn--secondary"
+            class="btn btn--outline-on-teal"
             data-track-event="swiggy_click"
             data-track-page="home"
             data-track-placement="location_section"
           >
             Order on Swiggy
           </a>
-          <a href="/visit/" class="btn btn--subtle">Location &amp; Contact</a>
+          <a href="/visit/" class="visit-band__more-link">Full Visit &amp; Contact details →</a>
         </div>
       </div>
 
       {
         BUSINESS.entrancePhoto && (
-          <figure class="entrance-figure">
+          <figure class="visit-band__photo">
             <img
               src={BUSINESS.entrancePhoto.src}
               alt={BUSINESS.entrancePhoto.alt}
               loading="lazy"
               decoding="async"
-              class="entrance-figure__img"
             />
-            <figcaption class="entrance-figure__caption">
-              {BUSINESS.entrancePhoto.caption}
-            </figcaption>
+            <figcaption>{BUSINESS.entrancePhoto.caption}</figcaption>
           </figure>
         )
       }
@@ -215,10 +271,9 @@ const hasGallery = BUSINESS.gallery.length > 0;
   <!-- Gallery Section (renders only when approved restaurant photos are supplied) -->
   {
     hasGallery && (
-      <section class="section section--sand" aria-labelledby="gallery-heading">
+      <section class="section" aria-labelledby="gallery-heading">
         <div class="container">
-          <p class="eyebrow">Inside Kakatiya</p>
-          <h2 id="gallery-heading">From our kitchen &amp; dining room</h2>
+          <h2 id="gallery-heading">Inside Kakatiya</h2>
           <div class="gallery-grid">
             {BUSINESS.gallery.map((photo) => (
               <figure class="gallery-item">
@@ -241,318 +296,434 @@ const hasGallery = BUSINESS.gallery.length > 0;
 </BaseLayout>
 
 <style>
-  /* Hero */
+  /* ================= HERO ================= */
   .hero {
-    padding-block: clamp(1.25rem, 3.5vw, 3.5rem) clamp(2rem, 5vw, 4rem);
+    padding-block: 0.75rem 1.4rem;
   }
 
-  .hero__grid {
+  .hero__layout {
     display: grid;
-    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
     align-items: center;
   }
 
-  @media (min-width: 820px) {
-    .hero__grid {
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 2.75rem;
-    }
-  }
-
   .hero__title {
-    margin-top: 0.55rem;
-    max-width: 17ch;
-  }
-
-  .hero__copy {
-    margin-top: 0.85rem;
-    max-width: 48ch;
-    color: var(--color-charcoal-muted);
-    font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
-  }
-
-  .hero__actions {
-    margin-top: 1.35rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .hero__delivery-note {
-    margin-top: 1rem;
-    font-size: 0.9375rem;
-    color: var(--color-charcoal-muted);
-  }
-
-  .hero__delivery-note a {
-    font-weight: 600;
-    color: var(--color-teal);
-  }
-
-  .hero__figure {
-    margin: 0;
-  }
-
-  /* Quiet single Kakatiya gateway arch frame on the hero photograph only */
-  .gateway-frame {
-    position: relative;
-    padding: 0.5rem;
-    background: linear-gradient(180deg, rgba(184, 137, 55, 0.28), rgba(7, 63, 61, 0.1));
-    border: 1.5px solid var(--color-gold);
-    border-radius: 7.5rem 7.5rem var(--radius-md) var(--radius-md);
-    box-shadow: var(--shadow-photo);
-  }
-
-  .gateway-frame__img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 7.1rem 7.1rem calc(var(--radius-md) - 4px) calc(var(--radius-md) - 4px);
-  }
-
-  @media (max-width: 819px) {
-    .gateway-frame {
-      border-radius: 4.5rem 4.5rem var(--radius-md) var(--radius-md);
-      padding: 0.375rem;
-    }
-
-    .gateway-frame__img {
-      aspect-ratio: 16 / 11;
-      border-radius: 4.2rem 4.2rem calc(var(--radius-md) - 4px) calc(var(--radius-md) - 4px);
-    }
-  }
-
-  .hero__caption {
-    margin-top: 0.6rem;
-    font-size: 0.8125rem;
-    color: var(--color-charcoal-muted);
-    text-align: center;
-  }
-
-  /* Section header */
-  .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    margin-bottom: 1.75rem;
-  }
-
-  .section-head h2 {
     margin-top: 0.35rem;
   }
 
-  .section-head__link {
-    font-weight: 600;
-    font-size: 0.95rem;
-    text-decoration: none;
-    border-bottom: 1.5px solid var(--color-gold);
-    padding-bottom: 0.15rem;
+  .hero__subtitle {
+    margin-top: 0.45rem;
+    max-width: 44ch;
+    color: var(--color-charcoal-muted);
+    font-size: 0.96rem;
+    line-height: 1.48;
   }
 
-  /* Featured dishes grid — Mandi given extra editorial space */
-  .featured-grid {
+  .hero__media {
+    margin: 0.35rem 0 0;
+  }
+
+  .hero-frame {
+    position: relative;
+    border-top: 2px solid var(--color-gold);
+    border-radius: 2rem 2rem var(--radius-md) var(--radius-md);
+    box-shadow: var(--shadow-photo);
+    background-color: var(--color-teal);
+  }
+
+  .hero-frame__crest {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: var(--color-gold);
+    background-color: var(--color-ivory);
+    padding-inline: 0.3rem;
+  }
+
+  .hero-frame__img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: calc(2rem - 2px) calc(2rem - 2px) var(--radius-md) var(--radius-md);
+  }
+
+  .hero-frame__img--desktop {
+    display: none;
+  }
+
+  .hero-frame__img--mobile {
+    display: block;
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero__caption {
+    margin-top: 0.38rem;
+    font-size: 0.78rem;
+    color: var(--color-charcoal-muted);
+    text-align: right;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.35rem;
+  }
+
+  .hero__swiggy-link {
+    font-weight: 600;
+    font-size: 0.975rem;
+    color: var(--color-teal);
+    text-decoration: underline;
+    text-underline-offset: 0.24em;
+    padding-block: 0.45rem;
+  }
+
+  @media (min-width: 860px) {
+    .hero {
+      padding-block: clamp(2.25rem, 4.5vw, 3.5rem) clamp(2.75rem, 5.5vw, 4.25rem);
+    }
+
+    .hero__layout {
+      grid-template-columns: minmax(18rem, 0.62fr) 1fr;
+      grid-template-rows: auto auto;
+      column-gap: clamp(1.75rem, 3.5vw, 3rem);
+      row-gap: 1.6rem;
+      align-items: center;
+    }
+
+    .hero__copy-block {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+    }
+
+    .hero__actions {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+    }
+
+    .hero__media {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-top: 0;
+    }
+
+    .hero-frame {
+      border-radius: 3rem 3rem var(--radius-md) var(--radius-md);
+    }
+
+    .hero-frame__img {
+      border-radius: calc(3rem - 2px) calc(3rem - 2px) var(--radius-md) var(--radius-md);
+    }
+
+    .hero-frame__img--desktop {
+      display: block;
+      aspect-ratio: 16 / 10;
+    }
+
+    .hero-frame__img--mobile {
+      display: none;
+    }
+
+    .hero__subtitle {
+      margin-top: 0.85rem;
+      font-size: 1.06rem;
+      line-height: 1.6;
+    }
+  }
+
+  /* ================= DISH SHOWCASE ================= */
+  .dish-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1.5px solid var(--color-gold);
+  }
+
+  .dish-section-head__link {
+    font-weight: 700;
+    font-size: 0.975rem;
+    color: var(--color-teal);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--color-teal);
+    padding-bottom: 0.1rem;
+  }
+
+  .dish-section-head__link:hover {
+    color: var(--color-teal-dark);
+    border-bottom-color: var(--color-gold);
+  }
+
+  .dish-showcase {
     display: grid;
-    gap: 1rem;
     grid-template-columns: 1fr;
   }
 
-  @media (min-width: 640px) {
-    .featured-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-    }
-
-    .featured-card--mandi {
-      grid-column: span 2;
-    }
+  .dish-lead {
+    padding-block: 1.5rem 1.65rem;
+    border-bottom: 1px solid var(--color-sand-border);
   }
 
-  @media (min-width: 960px) {
-    .featured-grid {
-      grid-template-columns: 1.45fr 1fr 1fr 1fr;
-    }
-
-    .featured-card--mandi {
-      grid-column: span 1;
-    }
-  }
-
-  .featured-card {
-    background-color: var(--color-ivory);
-    border: 1px solid var(--color-sand-border);
-    border-top: 3px solid var(--color-teal);
-    border-radius: var(--radius-md);
-    padding: 1.35rem 1.3rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.15rem;
-    box-shadow: var(--shadow-card);
-  }
-
-  .featured-card--mandi {
-    border-top-color: var(--color-gold);
-    background-color: var(--color-white);
-  }
-
-  .featured-card__category {
+  .dish-lead__kicker {
     font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-tamarind);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.45rem;
   }
 
-  .featured-card__name {
-    font-size: 1.32rem;
-    color: var(--color-charcoal);
+  .dish-lead__name {
+    font-size: clamp(1.65rem, 1.35rem + 1.3vw, 2.35rem);
+    line-height: 1.15;
   }
 
-  .featured-card--mandi .featured-card__name {
-    font-size: 1.48rem;
+  .dish-lead__name a,
+  .dish-entry__name a,
+  .dish-evening__name a {
+    color: var(--color-teal);
+    text-decoration: none;
   }
 
-  .featured-card__telugu {
-    display: block;
-    font-size: 0.95rem;
-    color: var(--color-charcoal-muted);
+  .dish-lead__name a:hover,
+  .dish-entry__name a:hover,
+  .dish-evening__name a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+  }
+
+  .dish-lead__telugu,
+  .dish-entry__telugu {
     margin-top: 0.25rem;
+    font-size: 0.98rem;
+    color: var(--color-charcoal-muted);
   }
 
-  .featured-card__serves {
-    margin-top: 0.5rem;
+  .dish-lead__serves,
+  .dish-entry__meta {
+    margin-top: 0.45rem;
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--color-teal);
   }
 
-  .featured-card__desc {
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
+  .dish-lead__note,
+  .dish-lead__desc,
+  .dish-entry__desc {
+    margin-top: 0.65rem;
+    max-width: 42ch;
+    color: var(--color-charcoal-muted);
+    font-size: 0.98rem;
+  }
+
+  .dish-pair {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dish-entry {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--color-sand-border);
+  }
+
+  .dish-entry__name {
+    font-size: clamp(1.28rem, 1.12rem + 0.65vw, 1.55rem);
+  }
+
+  .dish-evening {
+    padding-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 1.15rem;
+  }
+
+  .dish-evening__label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--color-charcoal-muted);
   }
 
-  .featured-card__link {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--color-teal);
-    text-decoration: none;
-    align-self: flex-start;
-    padding-block: 0.25rem;
-  }
-
-  .featured-card__link:hover {
-    text-decoration: underline;
-  }
-
-  /* Location section */
-  .location-grid {
-    display: grid;
-    gap: 1.75rem;
-    align-items: start;
+  .dish-evening__name {
+    font-size: clamp(1.22rem, 1.1rem + 0.5vw, 1.42rem);
   }
 
   @media (min-width: 820px) {
-    .location-grid:has(.entrance-figure) {
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.5rem;
+    .dish-showcase {
+      grid-template-columns: 1.25fr 0.95fr;
+      column-gap: 3rem;
+    }
+
+    .dish-lead {
+      padding-block: 2.15rem;
+      padding-right: 2.5rem;
+      border-right: 1px solid var(--color-sand-border);
+    }
+
+    .dish-pair {
+      justify-content: center;
+      border-bottom: 1px solid var(--color-sand-border);
+    }
+
+    .dish-entry {
+      padding-block: 1.6rem;
+    }
+
+    .dish-entry:last-child {
+      border-bottom: 0;
+    }
+
+    .dish-evening {
+      grid-column: 1 / -1;
+      padding-top: 1.5rem;
     }
   }
 
-  .location-card {
-    background-color: var(--color-sand);
-    border: 1px solid var(--color-sand-border);
-    border-left: 4px solid var(--color-teal);
-    border-radius: var(--radius-md);
-    padding: clamp(1.4rem, 3.5vw, 2.25rem);
+  /* ================= DEEP TEAL VISIT BAND ================= */
+  .visit-band {
+    background-color: var(--color-teal);
+    color: var(--color-white);
+    padding-block: clamp(2.5rem, 5.5vw, 4.5rem);
   }
 
-  .location-card__title {
-    margin-top: 0.45rem;
-  }
-
-  .location-card__locality {
-    margin-top: 0.5rem;
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--color-teal);
-  }
-
-  .location-card__address,
-  .location-card__landmark {
-    margin-top: 0.45rem;
-    color: var(--color-charcoal-muted);
-    max-width: 54ch;
-  }
-
-  .location-facts {
-    margin: 1.25rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-sand-border);
+  .visit-band__grid {
     display: grid;
-    gap: 0.75rem;
+    gap: 2rem;
+    align-items: center;
   }
 
-  .location-facts__row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.25rem;
-    align-items: baseline;
+  @media (min-width: 820px) {
+    .visit-band__grid:has(.visit-band__photo) {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+    }
   }
 
-  .location-facts dt {
-    min-width: 7.5rem;
-    font-size: 0.875rem;
-    font-weight: 600;
+  .visit-band__eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-charcoal-muted);
+    color: var(--color-gold-light);
   }
 
-  .location-facts dd {
-    margin: 0;
+  .visit-band__title {
+    margin-top: 0.45rem;
+    color: var(--color-white);
+  }
+
+  .visit-band__immediate {
+    margin-top: 1.25rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid rgba(255, 248, 238, 0.18);
+  }
+
+  .visit-band__locality {
+    font-size: 1.2rem;
     font-weight: 600;
-    color: var(--color-charcoal);
+    color: var(--color-ivory);
   }
 
-  .location-facts__phone {
-    font-size: 1.1rem;
+  .visit-band__landmark {
+    margin-top: 0.35rem;
+    color: rgba(255, 248, 238, 0.86);
+    max-width: 48ch;
+  }
+
+  .visit-band__map-wrap {
+    margin-top: 1rem;
+  }
+
+  .visit-band__facts {
+    margin: 1.35rem 0 0;
+    display: grid;
+    gap: 0.9rem 2.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+
+  .visit-band__facts dt {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-gold-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .visit-band__facts dd {
+    margin: 0;
+    color: var(--color-white);
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+
+  .visit-band__phone {
+    color: var(--color-white);
+    font-size: 1.22rem;
+    font-weight: 700;
     text-decoration: none;
   }
 
-  .location-facts__phone:hover {
+  .visit-band__phone:hover,
+  .visit-band__phone:focus-visible {
+    color: var(--color-gold-light);
     text-decoration: underline;
   }
 
-  .location-actions {
-    margin-top: 1.4rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+  .visit-band__phone:focus-visible,
+  .visit-band__more-link:focus-visible,
+  .visit-band a:focus-visible {
+    outline-color: var(--color-gold-light);
   }
 
-  .entrance-figure {
+  .visit-band__secondary {
+    margin-top: 1.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+  }
+
+  .visit-band__more-link {
+    color: var(--color-ivory);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    padding-block: 0.4rem;
+  }
+
+  .visit-band__more-link:hover {
+    color: var(--color-gold-light);
+  }
+
+  .visit-band__photo {
     margin: 0;
   }
 
-  .entrance-figure__img {
+  .visit-band__photo img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: var(--radius-md);
-    border: 1px solid var(--color-sand-border);
+    border: 1.5px solid var(--color-gold);
   }
 
-  .entrance-figure__caption {
-    margin-top: 0.5rem;
+  .visit-band__photo figcaption {
+    margin-top: 0.55rem;
     font-size: 0.875rem;
-    color: var(--color-charcoal-muted);
+    color: rgba(255, 248, 238, 0.82);
   }
 
-  /* Gallery */
+  /* ================= GALLERY ================= */
   .gallery-grid {
     margin-top: 1.5rem;
     display: grid;
@@ -562,10 +733,10 @@ const hasGallery = BUSINESS.gallery.length > 0;
 
   .gallery-item {
     margin: 0;
-    background: var(--color-ivory);
     border: 1px solid var(--color-sand-border);
     border-radius: var(--radius-md);
     overflow: hidden;
+    background-color: var(--color-white);
   }
 
   .gallery-item img {

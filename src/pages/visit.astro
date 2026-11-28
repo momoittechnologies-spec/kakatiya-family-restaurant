@@ -7,143 +7,137 @@ const siteOrigin = Astro.site ?? new URL('https://kakatiya-family-restaurant.pag
 const jsonLd = buildRestaurantJsonLd(siteOrigin);
 const mapAction = getMapAction();
 const whatsappHref = getWhatsAppHref();
-
-const hasConfirmedDetails = Boolean(
-  BUSINESS.address.confirmedVisitorAddress ||
-    BUSINESS.address.nearestLandmark ||
-    BUSINESS.hours.dineIn ||
-    BUSINESS.hours.weeklyHoliday
-);
 ---
 
 <BaseLayout
   title="Location & Contact | Kakatiya Family Restaurant, Kadapa"
-  description="Find Kakatiya Family Restaurant in the New Bus Stand area, Kadapa. Call +91 95505 22214, view our Google listing, or order delivery on Swiggy."
+  description="Find Kakatiya Family Restaurant in the New Bus Stand area, Kadapa. Call +91 95505 22214 about seating, view our Google listing, or order delivery on Swiggy."
   pageKey="visit"
   jsonLd={jsonLd}
 >
-  <section class="visit-hero">
+  <section class="visit-intro">
     <div class="container">
       <p class="eyebrow">Visit Us</p>
-      <h1 class="visit-hero__title">{BUSINESS.name}</h1>
-      <p class="visit-hero__locality">{BUSINESS.prominentLocation}</p>
+      <h1 class="visit-intro__title">{BUSINESS.name}</h1>
+      <p class="visit-intro__locality">{BUSINESS.prominentLocation}</p>
 
-      <div class="visit-summary-card">
-        <div class="visit-summary-card__details">
-          <div class="visit-detail">
-            <span class="visit-detail__label">Locality</span>
-            <p class="visit-detail__value">{BUSINESS.prominentLocation}</p>
+      <div class="visit-layout">
+        <div class="visit-ledger">
+          <dl class="visit-facts">
+            <div class="visit-facts__row">
+              <dt>Area</dt>
+              <dd>{BUSINESS.prominentLocation}</dd>
+            </div>
+
+            {
+              BUSINESS.address.confirmedVisitorAddress && (
+                <div class="visit-facts__row">
+                  <dt>Address</dt>
+                  <dd>{BUSINESS.address.confirmedVisitorAddress}</dd>
+                </div>
+              )
+            }
+
+            {
+              BUSINESS.address.nearestLandmark && (
+                <div class="visit-facts__row">
+                  <dt>Nearest landmark</dt>
+                  <dd>{BUSINESS.address.nearestLandmark}</dd>
+                </div>
+              )
+            }
+
+            <div class="visit-facts__row">
+              <dt>Telephone</dt>
+              <dd>
+                <a
+                  href={BUSINESS.phoneHref}
+                  class="visit-phone"
+                  data-track-event="call_click"
+                  data-track-page="visit"
+                  data-track-placement="visit_top"
+                >
+                  {BUSINESS.phoneDisplay}
+                </a>
+              </dd>
+            </div>
+
+            {
+              BUSINESS.hours.dineIn && (
+                <div class="visit-facts__row">
+                  <dt>Opening hours</dt>
+                  <dd>{BUSINESS.hours.dineIn}</dd>
+                </div>
+              )
+            }
+
+            {
+              BUSINESS.hours.weeklyHoliday && (
+                <div class="visit-facts__row">
+                  <dt>Weekly schedule</dt>
+                  <dd>{BUSINESS.hours.weeklyHoliday}</dd>
+                </div>
+              )
+            }
+          </dl>
+
+          <div class="visit-actions">
+            <a
+              href={BUSINESS.phoneHref}
+              class="btn btn--primary"
+              data-track-event="call_click"
+              data-track-page="visit"
+              data-track-placement="visit_top"
+            >
+              Call {BUSINESS.phoneDisplay}
+            </a>
+            <a
+              href={mapAction.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--secondary"
+              data-track-event="map_click"
+              data-track-page="visit"
+              data-track-placement="visit_top"
+            >
+              {mapAction.label}
+            </a>
           </div>
-
-          <div class="visit-detail">
-            <span class="visit-detail__label">Telephone</span>
-            <p class="visit-detail__value visit-detail__phone-row">
-              <a
-                href={BUSINESS.phoneHref}
-                class="visit-phone-link"
-                data-track-event="call_click"
-                data-track-page="visit"
-                data-track-placement="visit_top"
-              >
-                {BUSINESS.phoneDisplay}
-              </a>
-            </p>
-          </div>
-
-          {
-            BUSINESS.address.confirmedVisitorAddress && (
-              <div class="visit-detail">
-                <span class="visit-detail__label">Address</span>
-                <p class="visit-detail__value">{BUSINESS.address.confirmedVisitorAddress}</p>
-              </div>
-            )
-          }
-
-          {
-            BUSINESS.address.nearestLandmark && (
-              <div class="visit-detail">
-                <span class="visit-detail__label">Nearest landmark</span>
-                <p class="visit-detail__value">{BUSINESS.address.nearestLandmark}</p>
-              </div>
-            )
-          }
-
-          {
-            BUSINESS.hours.dineIn && (
-              <div class="visit-detail">
-                <span class="visit-detail__label">Dine-in hours</span>
-                <p class="visit-detail__value">{BUSINESS.hours.dineIn}</p>
-              </div>
-            )
-          }
-
-          {
-            BUSINESS.hours.weeklyHoliday && (
-              <div class="visit-detail">
-                <span class="visit-detail__label">Weekly schedule</span>
-                <p class="visit-detail__value">{BUSINESS.hours.weeklyHoliday}</p>
-              </div>
-            )
-          }
         </div>
 
-        <div class="visit-summary-card__actions">
-          <a
-            href={BUSINESS.phoneHref}
-            class="btn btn--primary"
-            data-track-event="call_click"
-            data-track-page="visit"
-            data-track-placement="visit_top"
-          >
-            Call {BUSINESS.phoneDisplay}
-          </a>
-          <a
-            href={mapAction.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--secondary"
-            data-track-event="map_click"
-            data-track-page="visit"
-            data-track-placement="visit_top"
-          >
-            {mapAction.label}
-          </a>
-        </div>
+        {
+          BUSINESS.entrancePhoto && (
+            <figure class="visit-entrance">
+              <img
+                src={BUSINESS.entrancePhoto.src}
+                alt={BUSINESS.entrancePhoto.alt}
+                loading="lazy"
+                decoding="async"
+                class="visit-entrance__img"
+              />
+              <figcaption class="visit-entrance__caption">
+                {BUSINESS.entrancePhoto.caption}
+              </figcaption>
+            </figure>
+          )
+        }
       </div>
     </div>
   </section>
 
-  {
-    BUSINESS.entrancePhoto && (
-      <section class="section section--sand" aria-label="Restaurant entrance">
-        <div class="container">
-          <figure class="visit-entrance">
-            <img
-              src={BUSINESS.entrancePhoto.src}
-              alt={BUSINESS.entrancePhoto.alt}
-              loading="lazy"
-              decoding="async"
-              class="visit-entrance__img"
-            />
-            <figcaption class="visit-entrance__caption">
-              {BUSINESS.entrancePhoto.caption}
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-    )
-  }
-
-  <section class:list={['section', { 'section--sand': !BUSINESS.entrancePhoto }]}>
+  <!-- Family enquiry & External links -->
+  <section class="visit-enquiry-band" aria-labelledby="seating-heading">
     <div class="container visit-panels">
-      <article class="visit-panel" aria-labelledby="family-meal-heading">
-        <p class="eyebrow">Telephone Enquiry</p>
-        <h2 id="family-meal-heading" class="visit-panel__title">Planning a family meal?</h2>
-        <p class="visit-panel__copy">Call Kakatiya to ask about today’s menu and seating.</p>
-        <div class="visit-panel__actions">
+      <div class="visit-seating">
+        <p class="visit-seating__kicker">Family Enquiries</p>
+        <h2 id="seating-heading" class="visit-seating__title">Call about seating</h2>
+        <p class="visit-seating__copy">
+          Call Kakatiya to ask about today’s menu and seating before you arrive.
+        </p>
+        <div class="visit-seating__actions">
           <a
             href={BUSINESS.phoneHref}
-            class="btn btn--primary"
+            class="btn btn--on-teal"
             data-track-event="call_click"
             data-track-page="visit"
             data-track-placement="visit_family"
@@ -156,37 +150,31 @@ const hasConfirmedDetails = Boolean(
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn--secondary"
+                class="btn btn--outline-on-teal"
               >
                 Ask on WhatsApp
               </a>
             )
           }
         </div>
-      </article>
+      </div>
 
-      <article class="visit-panel" aria-labelledby="external-links-heading">
-        <p class="eyebrow">Online Ordering &amp; Updates</p>
-        <h2 id="external-links-heading" class="visit-panel__title">Swiggy &amp; Instagram</h2>
-        <p class="visit-panel__copy">
-          Order delivery directly from our Kadapa outlet on Swiggy or follow our official
-          Instagram page.
-        </p>
+      <div class="visit-links">
+        <p class="visit-links__kicker">Delivery &amp; Social</p>
+        <h2 class="visit-links__title">Swiggy &amp; Instagram</h2>
         <ul class="external-list">
           <li>
             <a
               href={BUSINESS.links.swiggy}
               target="_blank"
               rel="noopener noreferrer"
-              class="external-link-card"
+              class="external-link-row"
               data-track-event="swiggy_click"
               data-track-page="visit"
               data-track-placement="visit_external"
             >
-              <span class="external-link-card__title">Order on Swiggy</span>
-              <span class="external-link-card__meta">
-                Kadapa · New Bus Stand area outlet ↗
-              </span>
+              <span class="external-link-row__title">Order on Swiggy</span>
+              <span class="external-link-row__meta">Kadapa · New Bus Stand area outlet ↗</span>
             </a>
           </li>
           <li>
@@ -194,192 +182,225 @@ const hasConfirmedDetails = Boolean(
               href={BUSINESS.links.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              class="external-link-card"
+              class="external-link-row"
             >
-              <span class="external-link-card__title">Instagram</span>
-              <span class="external-link-card__meta">@kakatiya_restaurant ↗</span>
+              <span class="external-link-row__title">Instagram</span>
+              <span class="external-link-row__meta">@kakatiya_restaurant ↗</span>
             </a>
           </li>
         </ul>
-      </article>
+      </div>
     </div>
   </section>
 
-  {
-    !hasConfirmedDetails && (
-      <section class="section visit-menu-cta">
-        <div class="container visit-menu-cta__inner">
-          <div>
-            <h2>Looking for today’s dishes?</h2>
-            <p>Browse our chicken mandi, Andhra chicken dishes, starters, and evening bites.</p>
-          </div>
-          <a href="/menu/" class="btn btn--secondary">Explore Menu Highlights</a>
-        </div>
-      </section>
-    )
-  }
+  <section class="section visit-menu-strip">
+    <div class="container visit-menu-strip__inner">
+      <div>
+        <h2>Planning what to order?</h2>
+        <p>Browse our chicken mandi, Andhra chicken roasts, starters, and evening bites.</p>
+      </div>
+      <a href="/menu/" class="btn btn--secondary">Explore Menu Highlights</a>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .visit-hero {
-    padding-block: clamp(1.5rem, 4vw, 2.75rem) clamp(2rem, 4vw, 3rem);
+  .visit-intro {
+    padding-block: clamp(1.5rem, 4vw, 2.75rem) clamp(2.25rem, 5vw, 3.5rem);
   }
 
-  .visit-hero__title {
+  .visit-intro__title {
     margin-top: 0.45rem;
   }
 
-  .visit-hero__locality {
-    margin-top: 0.4rem;
+  .visit-intro__locality {
+    margin-top: 0.35rem;
     font-size: 1.15rem;
     font-weight: 600;
     color: var(--color-teal);
   }
 
-  .visit-summary-card {
-    margin-top: 1.5rem;
-    background-color: var(--color-sand);
-    border: 1px solid var(--color-sand-border);
-    border-top: 3px solid var(--color-teal);
-    border-radius: var(--radius-md);
-    padding: clamp(1.25rem, 3.5vw, 2rem);
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .visit-summary-card__details {
+  .visit-layout {
+    margin-top: 1.75rem;
     display: grid;
-    gap: 1.15rem;
-    grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+    gap: 2rem;
+    align-items: start;
   }
 
-  .visit-detail__label {
-    display: block;
-    font-size: 0.8rem;
+  @media (min-width: 860px) {
+    .visit-layout:has(.visit-entrance) {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+    }
+  }
+
+  .visit-ledger {
+    border-top: 1.5px solid var(--color-gold);
+    padding-top: 1.25rem;
+  }
+
+  .visit-facts {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .visit-facts__row {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--color-sand-border);
+  }
+
+  @media (min-width: 560px) {
+    .visit-facts__row {
+      grid-template-columns: 11rem 1fr;
+      align-items: baseline;
+    }
+  }
+
+  .visit-facts dt {
+    font-size: 0.8125rem;
     font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
     color: var(--color-charcoal-muted);
-    margin-bottom: 0.25rem;
   }
 
-  .visit-detail__value {
-    font-size: 1.05rem;
+  .visit-facts dd {
+    margin: 0;
+    font-size: 1.0625rem;
     font-weight: 600;
     color: var(--color-charcoal);
   }
 
-  .visit-phone-link {
+  .visit-phone {
     user-select: text;
     -webkit-user-select: text;
+    font-size: 1.15rem;
     text-decoration: none;
   }
 
-  .visit-phone-link:hover {
+  .visit-phone:hover {
     text-decoration: underline;
   }
 
-  .visit-summary-card__actions {
+  .visit-actions {
+    margin-top: 1.4rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--color-sand-border);
   }
 
   .visit-entrance {
     margin: 0;
-    max-width: 44rem;
   }
 
   .visit-entrance__img {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: var(--radius-md);
-    border: 1px solid var(--color-sand-border);
+    border: 1.5px solid var(--color-gold);
   }
 
   .visit-entrance__caption {
     margin-top: 0.5rem;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     color: var(--color-charcoal-muted);
+  }
+
+  /* Deep Teal Family Enquiry Band */
+  .visit-enquiry-band {
+    background-color: var(--color-teal);
+    color: var(--color-white);
+    padding-block: clamp(2.25rem, 5vw, 3.75rem);
   }
 
   .visit-panels {
     display: grid;
-    gap: 1.25rem;
+    gap: 2.25rem;
     grid-template-columns: 1fr;
   }
 
   @media (min-width: 768px) {
     .visit-panels {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.75rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
     }
   }
 
-  .visit-panel {
-    background-color: var(--color-ivory);
-    border: 1px solid var(--color-sand-border);
-    border-radius: var(--radius-md);
-    padding: clamp(1.35rem, 3vw, 2rem);
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    box-shadow: var(--shadow-card);
+  .visit-seating__kicker,
+  .visit-links__kicker {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold-light);
   }
 
-  .visit-panel__copy {
-    color: var(--color-charcoal-muted);
+  .visit-seating__title,
+  .visit-links__title {
+    margin-top: 0.4rem;
+    color: var(--color-white);
   }
 
-  .visit-panel__actions {
-    margin-top: auto;
-    padding-top: 0.5rem;
+  .visit-seating__copy {
+    margin-top: 0.6rem;
+    max-width: 40ch;
+    color: rgba(255, 248, 238, 0.88);
+  }
+
+  .visit-seating__actions {
+    margin-top: 1.35rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
   }
 
+  .visit-enquiry-band a:focus-visible {
+    outline-color: var(--color-gold-light);
+  }
+
   .external-list {
     list-style: none;
-    margin: 0.25rem 0 0;
+    margin: 0.9rem 0 0;
     padding: 0;
-    display: grid;
-    gap: 0.75rem;
+    border-top: 1px solid rgba(255, 248, 238, 0.18);
   }
 
-  .external-link-card {
+  .external-link-row {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.85rem 1rem;
-    background-color: var(--color-white);
-    border: 1px solid var(--color-sand-border);
-    border-radius: var(--radius-sm);
+    gap: 0.15rem;
+    padding-block: 0.95rem;
+    border-bottom: 1px solid rgba(255, 248, 238, 0.18);
     text-decoration: none;
-    transition: border-color 140ms ease, background-color 140ms ease;
   }
 
-  .external-link-card:hover,
-  .external-link-card:focus-visible {
-    border-color: var(--color-teal);
-    background-color: var(--color-sand);
-  }
-
-  .external-link-card__title {
+  .external-link-row__title {
     font-weight: 700;
-    color: var(--color-teal);
+    font-size: 1.05rem;
+    color: var(--color-white);
   }
 
-  .external-link-card__meta {
-    font-size: 0.875rem;
-    color: var(--color-charcoal-muted);
+  .external-link-row__meta {
+    font-size: 0.9rem;
+    color: rgba(255, 248, 238, 0.82);
   }
 
-  .visit-menu-cta__inner {
+  .external-link-row:hover .external-link-row__title {
+    color: var(--color-gold-light);
+    text-decoration: underline;
+  }
+
+  .visit-menu-strip {
+    background-color: var(--color-sand);
+    border-top: 1px solid var(--color-sand-border);
+  }
+
+  .visit-menu-strip__inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -387,7 +408,7 @@ const hasConfirmedDetails = Boolean(
     gap: 1rem 1.5rem;
   }
 
-  .visit-menu-cta p {
+  .visit-menu-strip p {
     margin-top: 0.35rem;
     color: var(--color-charcoal-muted);
   }

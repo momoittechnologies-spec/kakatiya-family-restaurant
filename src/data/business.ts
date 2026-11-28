@@ -67,6 +67,16 @@ export interface BusinessConfig {
     prefilledMessage: string;
   };
   /**
+   * Hero dish photograph metadata.
+   * Set `isIllustrative: false` and update `caption` to the actual dish name
+   * once an owner-approved photograph replaces hero-mandi-desktop/mobile.jpg.
+   */
+  heroPhoto: {
+    isIllustrative: boolean;
+    caption: string;
+    alt: string;
+  };
+  /**
    * Optional entrance photograph path under /images/ once supplied by the owner.
    * Leave empty until a real photograph of the restaurant entrance is available.
    */
@@ -124,6 +134,11 @@ export const BUSINESS: BusinessConfig = {
     numberDigits: '919550522214',
     prefilledMessage:
       "Hi Kakatiya Family Restaurant, I'd like to enquire about today's menu.",
+  },
+  heroPhoto: {
+    isIllustrative: true,
+    caption: 'Illustrative photo',
+    alt: 'Chicken mandi platter with saffron basmati rice, charred spiced chicken, caramelized onions, cashews, and chutneys on a hammered brass plate',
   },
   entrancePhoto: null,
   gallery: [],
