@@ -20,5 +20,8 @@
     "@fontsource/noto-sans-telugu": "^5.2.5",
     "astro": "^5.16.0",
     "typescript": "^5.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0"
   }
 }
