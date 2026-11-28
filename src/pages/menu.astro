@@ -282,7 +282,7 @@ const whatsappHref = getWhatsAppHref(
           }
           <a
             href={BUSINESS.phoneHref}
-            class="btn btn--on-teal"
+            class="btn btn--primary"
             data-track-event="call_click"
             data-track-page="menu"
             data-track-placement="menu_footer_note"
@@ -293,7 +293,7 @@ const whatsappHref = getWhatsAppHref(
             href={BUSINESS.links.swiggy}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn--outline-on-teal"
+            class="btn btn--secondary"
             data-track-event="swiggy_click"
             data-track-page="menu"
             data-track-placement="menu_footer_note"
@@ -697,9 +697,10 @@ const whatsappHref = getWhatsAppHref(
   .menu-enquiry {
     margin-top: 3rem;
     padding: clamp(1.5rem, 3.5vw, 2.35rem);
-    background-color: var(--color-teal);
-    color: var(--color-white);
+    background-color: var(--color-sand);
+    color: var(--color-charcoal);
     border-radius: var(--radius-md);
+    border: 1px solid var(--color-sand-border);
     border-top: 2px solid var(--color-gold);
     display: flex;
     flex-wrap: wrap;
@@ -709,22 +710,18 @@ const whatsappHref = getWhatsAppHref(
   }
 
   .menu-enquiry__title {
-    color: var(--color-ivory);
+    color: var(--color-teal);
     font-size: 1.65rem;
   }
 
   .menu-enquiry__copy {
     margin-top: 0.35rem;
-    color: rgba(255, 248, 238, 0.86);
+    color: var(--color-charcoal-muted);
   }
 
   .menu-enquiry__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
-  }
-
-  .menu-enquiry a:focus-visible {
-    outline-color: var(--color-gold-light);
   }
 </style>
