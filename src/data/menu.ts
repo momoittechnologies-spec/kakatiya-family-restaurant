@@ -1,14 +1,25 @@
+import type { ImageMetadata } from 'astro';
+import heroMandiDesktop from '../assets/images/hero-mandi-desktop.jpg';
+import gunturChickenImg from '../assets/images/dish-guntur-chicken.jpg';
+import natukodiRoastImg from '../assets/images/dish-natukodi-roast.jpg';
+
 /**
  * Menu categories and items for Kakatiya Family Restaurant.
  *
  * Owner guide:
  * - Add a dish: append an object to `MENU_ITEMS` with a unique `id` and matching `categoryId`.
- * - Change or add a dine-in price: set `priceInr` (e.g. `priceInr: 320`). Omit or leave undefined if not published yet.
+ * - Add or change a dine-in price: set `priceInr` (e.g. `priceInr: 320`). Leave undefined if unpublished.
  * - Hide an unavailable dish: set `available: false`.
- * - Add Telugu dish name or portion info: set `teluguName` or `serves` (e.g. `serves: '2–3'`).
+ * - Swap dish photography: replace the imported image in `src/assets/images/` and set `isIllustrative: false`.
  */
 
 export type DietaryType = 'veg' | 'non-veg';
+
+export interface DishPhoto {
+  src: ImageMetadata;
+  alt: string;
+  isIllustrative?: boolean;
+}
 
 export interface MenuCategory {
   id: string;
@@ -23,26 +34,16 @@ export interface MenuItem {
   name: string;
   teluguName?: string;
   description?: string;
-  /** Optional dine-in price in INR. Leave undefined if unconfirmed (never set 0 or copy delivery prices). */
   priceInr?: number;
-  /** Optional portion note, especially helpful for mandi platters (e.g. "2–3", "Half / Full"). */
   serves?: string;
-  /** Confirmed dietary classification; displays icon + explicit text label. */
   dietary?: DietaryType;
-  /** Set to false to hide a temporarily unavailable item without deleting it. */
   available?: boolean;
-  /** Set true to highlight on the homepage "What's on the menu" section. */
   featuredOnHome?: boolean;
+  photo?: DishPhoto;
 }
 
 export const MENU_META = {
-  /**
-   * Switch to "Menu" once the owner confirms the full dine-in menu and prices.
-   */
   pageTitleHeading: 'Menu Highlights',
-  /**
-   * Lightweight search automatically appears once visible dishes reach this threshold.
-   */
   searchThreshold: 20,
 };
 
@@ -50,18 +51,22 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: 'mandi',
     name: 'Mandi',
+    description: 'Arabian and Hyderabadi fragrant basmati platters built for sharing.',
   },
   {
     id: 'andhra-chicken',
     name: 'Andhra Chicken Dishes',
+    description: 'Fiery regional chicken roasts and dry-spiced favourites.',
   },
   {
     id: 'chicken-starters',
     name: 'Chicken Starters',
+    description: 'Crisp, spiced starters suited for the table before mains.',
   },
   {
     id: 'evening-bites',
     name: 'Evening Bites',
+    description: 'Hot crisp plantain and chilli bajji.',
   },
   {
     id: 'rice-dishes',
@@ -85,6 +90,11 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'non-veg',
     available: true,
     featuredOnHome: true,
+    photo: {
+      src: heroMandiDesktop,
+      alt: 'Tandoori chicken mandi platter with saffron basmati rice, cashews, fried onions, and chutneys',
+      isIllustrative: true,
+    },
   },
   {
     id: 'broasted-chicken-mandi',
@@ -102,6 +112,11 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'non-veg',
     available: true,
     featuredOnHome: true,
+    photo: {
+      src: gunturChickenImg,
+      alt: 'Andhra Guntur chicken roasted in dark crimson chilli masala with curry leaves and whole red chillies',
+      isIllustrative: true,
+    },
   },
   {
     id: 'andhra-chilli-chicken',
@@ -117,6 +132,11 @@ export const MENU_ITEMS: MenuItem[] = [
     dietary: 'non-veg',
     available: true,
     featuredOnHome: true,
+    photo: {
+      src: natukodiRoastImg,
+      alt: 'Country chicken Natukodi pepper roast with caramelized shallots, crushed pepper, and curry leaves',
+      isIllustrative: true,
+    },
   },
 
   // Chicken starters

@@ -30,12 +30,12 @@ npm run preview
 - **Business configuration (`src/data/business.ts`)**:
   - Holds phone number, Swiggy & Instagram links, Google listing URL, full listed address for owner review, optional confirmed visitor address, nearest landmark, dine-in hours, weekly holiday, entrance photo, gallery items, and WhatsApp toggle.
   - **Google Maps / Directions check**: `https://share.google/sXCXcRIrXK1PyGD1F` resolves to a Google Search Knowledge Graph listing (`kgmid=/g/11zzzf_n2n`), not a direct turn-by-turn Maps URL. The site labels it **"View Google listing"** (and **"Map"** in the mobile bar) until a direct Maps directions URL is confirmed in `BUSINESS.links.googleDirections`, which automatically switches the labels to **"Get Directions"** and **"Directions"**.
-  - **WhatsApp**: Disabled by default (`whatsapp.enabled: false`). Set `enabled: true` only after confirming the number accepts business WhatsApp messages.
+  - **WhatsApp**: Integrated on `+91 95505 22214` (`whatsapp.enabled: true`) with pre-filled hospitality enquiry presets in `BUSINESS.whatsapp.presets` (Menu & Prices, Family Seating, Chicken Mandi Portions, Group Orders). Set `enabled: false` to hide WhatsApp links.
 - **Menu items & categories (`src/data/menu.ts`)**:
   - Add a dish to `MENU_ITEMS`, set `priceInr` when dine-in prices are confirmed, set `serves` (especially for mandi portions), add optional `teluguName`, or set `available: false` to hide an unavailable item.
-  - Lightweight English/Telugu search automatically enables once 20 or more available dishes are listed.
+  - Dietary filter chips (`All dishes`, `Non-vegetarian`, `Vegetarian`) work out of the box; lightweight text search automatically enables once 20 or more available dishes are listed.
 - **Photos (`src/assets/images/`)**:
-  - `hero-mandi-preview.jpg` is an illustrative preview image of a chicken mandi platter. Replace it with an owner-supplied platter photo when ready.
+  - `hero-mandi-desktop.jpg`, `hero-mandi-mobile.jpg`, `dish-guntur-chicken.jpg`, and `dish-natukodi-roast.jpg` are illustrative editorial food previews. Replace them with owner-supplied photography and set `isIllustrative: false` when ready.
   - Add real entrance or gallery photos under `public/images/` or `src/assets/images/` and register them in `BUSINESS.entrancePhoto` / `BUSINESS.gallery`.
 
 ## Measurement (Intent Signals)

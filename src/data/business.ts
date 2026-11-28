@@ -2,7 +2,7 @@
  * Central business configuration for Kakatiya Family Restaurant.
  *
  * Edit this file to publish confirmed dine-in hours, full visitor address,
- * nearest landmark, direct Google Maps directions URL, WhatsApp enquiry support,
+ * nearest landmark, direct Google Maps directions URL, WhatsApp presets,
  * or verified entrance & gallery photographs.
  */
 
@@ -13,6 +13,12 @@ export interface GalleryItem {
   caption: string;
   width: number;
   height: number;
+}
+
+export interface WhatsAppIntentPreset {
+  id: string;
+  label: string;
+  message: string;
 }
 
 export interface BusinessConfig {
@@ -33,67 +39,42 @@ export interface BusinessConfig {
     /**
      * Direct Google Maps directions URL.
      * Leave empty until verified to open directions to the exact Kadapa outlet.
-     * While empty, the site uses googleListing with "View Google listing" / "Map".
      */
     googleDirections: string;
   };
   address: {
-    /**
-     * Publicly listed address kept here for owner review before publishing on-site.
-     */
+    /** Publicly listed address kept here for owner review before publishing on-site. */
     listedForOwnerReview: string;
-    /**
-     * Set to the confirmed visitor address string once verified by the owner.
-     * Leave empty to keep unpublished on customer-facing pages and JSON-LD.
-     */
+    /** Confirmed visitor address string once verified by the owner. */
     confirmedVisitorAddress: string;
-    /**
-     * Short arrival landmark for visitors arriving by bike, auto, or car.
-     * Leave empty until confirmed by the owner.
-     */
+    /** Short arrival landmark for visitors arriving by bike, auto, or car. */
     nearestLandmark: string;
   };
   hours: {
-    /** Example once confirmed: "12:00 PM – 11:00 PM" */
     dineIn: string;
-    /** Example once confirmed: "Open all days" or "Closed Tuesdays" */
     weeklyHoliday: string;
   };
   whatsapp: {
-    /** Keep false until owner confirms this number accepts business WhatsApp messages. */
     enabled: boolean;
-    /** Digits with country code, e.g. "919550522214" */
     numberDigits: string;
     prefilledMessage: string;
+    presets: WhatsAppIntentPreset[];
   };
   /**
    * Hero dish photograph metadata.
-   * Set `isIllustrative: false` and update `caption` to the actual dish name
-   * once an owner-approved photograph replaces hero-mandi-desktop/mobile.jpg.
+   * Update `isIllustrative` and `caption` once an owner-supplied photo is placed.
    */
   heroPhoto: {
     isIllustrative: boolean;
     caption: string;
     alt: string;
   };
-  /**
-   * Optional entrance photograph path under /images/ once supplied by the owner.
-   * Leave empty until a real photograph of the restaurant entrance is available.
-   */
   entrancePhoto: {
     src: string;
     alt: string;
     caption: string;
   } | null;
-  /**
-   * Approved real photographs of food, dining space, and storefront.
-   * When empty, the homepage gallery section stays hidden.
-   */
   gallery: GalleryItem[];
-  /**
-   * Optional approved analytics ID (e.g. GA4 Measurement ID) from environment.
-   * Click events also dispatch custom browser events safely without external scripts.
-   */
   analytics: {
     gaMeasurementId: string;
   };
@@ -107,15 +88,13 @@ export const BUSINESS: BusinessConfig = {
   state: 'Andhra Pradesh',
   prominentLocation: 'New Bus Stand area, Kadapa',
   cuisineSummary:
-    'Hyderabadi and Arabian food, including chicken mandi, alongside Andhra dishes and evening bites.',
+    'Hyderabadi and Arabian chicken mandi alongside fiery Andhra chicken roasts and evening bajji.',
   phoneDisplay: '+91 95505 22214',
   phoneHref: 'tel:+919550522214',
   links: {
     swiggy:
       'https://www.swiggy.com/city/kadapa/kakatiya-family-restaurant-new-busstand-rest1395011',
     instagram: 'https://www.instagram.com/kakatiya_restaurant/',
-    // Checked during build: resolves to Google Search Knowledge Graph listing (kgmid=/g/11zzzf_n2n),
-    // not a direct Google Maps turn-by-turn directions URL.
     googleListing: 'https://share.google/sXCXcRIrXK1PyGD1F',
     googleDirections: '',
   },
@@ -130,14 +109,40 @@ export const BUSINESS: BusinessConfig = {
     weeklyHoliday: '',
   },
   whatsapp: {
-    enabled: false,
+    enabled: true,
     numberDigits: '919550522214',
     prefilledMessage:
       "Hi Kakatiya Family Restaurant, I'd like to enquire about today's menu.",
+    presets: [
+      {
+        id: 'menu',
+        label: "Today's Menu & Prices",
+        message:
+          "Hi Kakatiya Family Restaurant, I'd like to know today's available menu items and prices.",
+      },
+      {
+        id: 'seating',
+        label: 'Family Seating Enquiry',
+        message:
+          'Hi Kakatiya Family Restaurant, we are planning a family meal near New Bus Stand, Kadapa. Could you share seating availability?',
+      },
+      {
+        id: 'mandi',
+        label: 'Chicken Mandi Portions',
+        message:
+          'Hi Kakatiya Family Restaurant, could you share portion sizes and availability for Chicken Mandi today?',
+      },
+      {
+        id: 'group',
+        label: 'Group / Family Bulk Order',
+        message:
+          "Hi Kakatiya Family Restaurant, I'd like to enquire about a group or family bulk meal order.",
+      },
+    ],
   },
   heroPhoto: {
     isIllustrative: true,
-    caption: 'Illustrative photo',
+    caption: 'Illustrative dish photography',
     alt: 'Chicken mandi platter with saffron basmati rice, charred spiced chicken, caramelized onions, cashews, and chutneys on a hammered brass plate',
   },
   entrancePhoto: null,
@@ -153,16 +158,19 @@ export function getMapAction(business: BusinessConfig = BUSINESS) {
     href: hasVerifiedDirections
       ? business.links.googleDirections.trim()
       : business.links.googleListing,
-    label: hasVerifiedDirections ? 'Get Directions' : 'View Google listing',
+    label: hasVerifiedDirections ? 'Get directions' : 'View Google listing',
     mobileLabel: hasVerifiedDirections ? 'Directions' : 'Map',
     isDirectionsVerified: hasVerifiedDirections,
   };
 }
 
-export function getWhatsAppHref(business: BusinessConfig = BUSINESS): string | null {
+export function getWhatsAppHref(
+  customMessage?: string,
+  business: BusinessConfig = BUSINESS
+): string | null {
   if (!business.whatsapp.enabled || !business.whatsapp.numberDigits.trim()) {
     return null;
   }
-  const text = encodeURIComponent(business.whatsapp.prefilledMessage);
-  return `https://wa.me/${business.whatsapp.numberDigits.trim()}?text=${text}`;
+  const msg = customMessage?.trim() || business.whatsapp.prefilledMessage;
+  return `https://wa.me/${business.whatsapp.numberDigits.trim()}?text=${encodeURIComponent(msg)}`;
 }

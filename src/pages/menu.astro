@@ -1,6 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { BUSINESS } from '../data/business';
+import { BUSINESS, getWhatsAppHref } from '../data/business';
 import {
   MENU_META,
   formatPriceInr,
@@ -14,6 +15,9 @@ const jsonLd = buildRestaurantJsonLd(siteOrigin);
 const categories = getCategoriesWithItems();
 const totalItems = getAvailableMenuItems().length;
 const showSearch = totalItems >= MENU_META.searchThreshold;
+const whatsappHref = getWhatsAppHref(
+  "Hi Kakatiya Family Restaurant, I'm looking at the menu and would like to check today's availability."
+);
 ---
 
 <BaseLayout
@@ -22,29 +26,57 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
   pageKey="menu"
   jsonLd={jsonLd}
 >
-  <section class="menu-intro">
-    <div class="container menu-intro__grid">
+  <section class="menu-masthead">
+    <div class="container menu-masthead__grid">
       <div>
         <p class="eyebrow">{BUSINESS.prominentLocation}</p>
-        <h1 class="menu-intro__title">{MENU_META.pageTitleHeading}</h1>
-        <p class="menu-intro__sub">
-          Hyderabadi and Arabian chicken mandi alongside Andhra chicken dishes and evening bites.
+        <h1 class="menu-masthead__title">{MENU_META.pageTitleHeading}</h1>
+        <p class="menu-masthead__sub">
+          Hyderabadi and Arabian chicken mandi alongside Andhra chicken roasts and evening bajji.
         </p>
       </div>
 
-      <p class="menu-intro__delivery">
-        Ordering for delivery?
-        <a
-          href={BUSINESS.links.swiggy}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-track-event="swiggy_click"
-          data-track-page="menu"
-          data-track-placement="menu_banner"
-        >
-          See current delivery menu and prices on Swiggy.
-        </a>
-      </p>
+      <div class="menu-masthead__side">
+        <p class="menu-masthead__delivery">
+          Ordering for delivery?
+          <a
+            href={BUSINESS.links.swiggy}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event="swiggy_click"
+            data-track-page="menu"
+            data-track-placement="menu_banner"
+          >
+            See current delivery menu and prices on Swiggy.
+          </a>
+        </p>
+        <div class="menu-masthead__actions">
+          {
+            whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp"
+                data-track-event="whatsapp_click"
+                data-track-page="menu"
+                data-track-placement="menu_banner"
+              >
+                Ask on WhatsApp
+              </a>
+            )
+          }
+          <a
+            href={BUSINESS.phoneHref}
+            class="btn btn--outline-on-teal"
+            data-track-event="call_click"
+            data-track-page="menu"
+            data-track-placement="menu_banner"
+          >
+            Call {BUSINESS.phoneDisplay}
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -67,25 +99,56 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
 
   <section class="section menu-content">
     <div class="container">
-      {
-        showSearch && (
-          <div class="menu-search">
-            <label for="menu-search-input" class="menu-search__label">
-              Search dishes (English or Telugu)
-            </label>
-            <input
-              id="menu-search-input"
-              type="search"
-              placeholder="Search e.g. Mandi, Guntur, Bajji..."
-              autocomplete="off"
-              class="menu-search__input"
-            />
-            <p id="menu-search-empty" class="menu-search__empty" hidden>
-              No matching dishes found. Clear search to see all categories.
-            </p>
-          </div>
-        )
-      }
+      <!-- Dietary Filter Bar -->
+      <div class="menu-controls">
+        <div class="diet-filter" role="group" aria-label="Filter dishes by dietary type">
+          <button
+            type="button"
+            class="diet-pill is-active"
+            aria-pressed="true"
+            data-diet-filter="all"
+          >
+            All dishes ({totalItems})
+          </button>
+          <button
+            type="button"
+            class="diet-pill"
+            aria-pressed="false"
+            data-diet-filter="non-veg"
+          >
+            Non-vegetarian
+          </button>
+          <button
+            type="button"
+            class="diet-pill"
+            aria-pressed="false"
+            data-diet-filter="veg"
+          >
+            Vegetarian
+          </button>
+        </div>
+
+        {
+          showSearch && (
+            <div class="menu-search">
+              <label for="menu-search-input" class="sr-only">
+                Search dishes (English or Telugu)
+              </label>
+              <input
+                id="menu-search-input"
+                type="search"
+                placeholder="Search dishes..."
+                autocomplete="off"
+                class="menu-search__input"
+              />
+            </div>
+          )
+        }
+      </div>
+
+      <p id="menu-filter-empty" class="menu-filter-empty" hidden>
+        No dishes match this filter. Switch back to “All dishes” to browse everything.
+      </p>
 
       <div class="menu-sections">
         {
@@ -118,7 +181,23 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
                       id={item.id}
                       class="dish-row"
                       data-dish-search={searchTokens}
+                      data-dish-diet={item.dietary ?? 'unspecified'}
                     >
+                      {item.photo && (
+                        <div class="dish-row__thumb">
+                          <Picture
+                            src={item.photo.src}
+                            widths={[160, 320]}
+                            sizes="96px"
+                            formats={['avif', 'webp']}
+                            alt={item.photo.alt}
+                            class="dish-row__img"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      )}
+
                       <div class="dish-row__main">
                         <div class="dish-row__title-wrap">
                           <h3 class="dish-row__name">{item.name}</h3>
@@ -129,7 +208,7 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
                           )}
                         </div>
 
-                        {(item.dietary || item.serves) && (
+                        {(item.dietary || item.serves || item.photo?.isIllustrative) && (
                           <div class="dish-row__meta">
                             {item.dietary === 'veg' && (
                               <span class="dietary-tag dietary-tag--veg">
@@ -145,6 +224,9 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
                             )}
                             {item.serves && (
                               <span class="dish-row__serves">Serves {item.serves}</span>
+                            )}
+                            {item.photo?.isIllustrative && (
+                              <span class="dish-row__photo-note">Illustrative photo</span>
                             )}
                           </div>
                         )}
@@ -168,12 +250,27 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
 
       <aside class="menu-enquiry" aria-label="Menu enquiry and delivery">
         <div>
-          <h2 class="menu-enquiry__title">Call about today’s menu</h2>
+          <h2 class="menu-enquiry__title">Questions about today’s kitchen availability?</h2>
           <p class="menu-enquiry__copy">
-            Speak directly with {BUSINESS.name} for family seating or current availability.
+            Message {BUSINESS.name} directly on WhatsApp or call before visiting.
           </p>
         </div>
         <div class="menu-enquiry__actions">
+          {
+            whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp"
+                data-track-event="whatsapp_click"
+                data-track-page="menu"
+                data-track-placement="menu_footer_note"
+              >
+                Ask on WhatsApp
+              </a>
+            )
+          }
           <a
             href={BUSINESS.phoneHref}
             class="btn btn--on-teal"
@@ -199,96 +296,128 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
     </div>
   </section>
 
-  {
-    showSearch && (
-      <script is:inline>
-        (function () {
-          var input = document.getElementById('menu-search-input');
-          var emptyMsg = document.getElementById('menu-search-empty');
-          if (!input) return;
+  <script is:inline>
+    (function () {
+      var activeDiet = 'all';
+      var searchInput = document.getElementById('menu-search-input');
+      var emptyMsg = document.getElementById('menu-filter-empty');
+      var pills = document.querySelectorAll('[data-diet-filter]');
 
-          input.addEventListener('input', function () {
-            var q = input.value.trim().toLowerCase();
-            var sections = document.querySelectorAll('.menu-category');
-            var totalVisible = 0;
+      function applyFilters() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var sections = document.querySelectorAll('.menu-category');
+        var totalVisible = 0;
 
-            sections.forEach(function (sec) {
-              var rows = sec.querySelectorAll('[data-dish-search]');
-              var visibleInSec = 0;
-              rows.forEach(function (row) {
-                var hay = row.getAttribute('data-dish-search') || '';
-                var match = !q || hay.indexOf(q) !== -1;
-                row.hidden = !match;
-                if (match) visibleInSec++;
-              });
-              sec.hidden = visibleInSec === 0;
-              totalVisible += visibleInSec;
-            });
-
-            if (emptyMsg) emptyMsg.hidden = totalVisible > 0;
+        sections.forEach(function (sec) {
+          var rows = sec.querySelectorAll('[data-dish-search]');
+          var visibleInSec = 0;
+          rows.forEach(function (row) {
+            var hay = row.getAttribute('data-dish-search') || '';
+            var diet = row.getAttribute('data-dish-diet') || '';
+            var matchesText = !q || hay.indexOf(q) !== -1;
+            var matchesDiet = activeDiet === 'all' || diet === activeDiet;
+            var show = matchesText && matchesDiet;
+            row.hidden = !show;
+            if (show) visibleInSec++;
           });
-        })();
-      </script>
-    )
-  }
+          sec.hidden = visibleInSec === 0;
+          totalVisible += visibleInSec;
+        });
+
+        if (emptyMsg) emptyMsg.hidden = totalVisible > 0;
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeDiet = pill.getAttribute('data-diet-filter') || 'all';
+          pills.forEach(function (p) {
+            var selected = p === pill;
+            p.classList.toggle('is-active', selected);
+            p.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
 </BaseLayout>
 
 <style>
-  .menu-intro {
-    padding-block: clamp(1.5rem, 4vw, 2.75rem) 1.5rem;
+  .menu-masthead {
+    background: linear-gradient(155deg, var(--color-teal-deep) 0%, var(--color-teal) 100%);
+    color: var(--color-white);
+    padding-block: clamp(1.75rem, 4vw, 3rem) clamp(1.75rem, 4vw, 2.75rem);
+    border-bottom: 2px solid var(--color-gold);
   }
 
-  .menu-intro__grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  .menu-masthead__grid {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
   }
 
-  @media (min-width: 820px) {
-    .menu-intro__grid {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2rem;
+  @media (min-width: 860px) {
+    .menu-masthead__grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
     }
   }
 
-  .menu-intro__title {
+  .menu-masthead__title {
     margin-top: 0.45rem;
+    color: var(--color-ivory);
   }
 
-  .menu-intro__sub {
-    margin-top: 0.55rem;
+  .menu-masthead__sub {
+    margin-top: 0.6rem;
     max-width: 52ch;
-    color: var(--color-charcoal-muted);
+    color: rgba(255, 248, 238, 0.86);
   }
 
-  .menu-intro__delivery {
-    padding: 0.75rem 1rem;
-    background-color: var(--color-sand);
+  .menu-masthead__side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .menu-masthead__delivery {
+    padding: 0.8rem 1rem;
+    background-color: rgba(4, 24, 23, 0.45);
     border-left: 2.5px solid var(--color-gold);
     border-radius: var(--radius-sm);
-    font-size: 0.9375rem;
-    color: var(--color-charcoal);
-    flex-shrink: 0;
+    font-size: 0.94rem;
+    color: rgba(255, 248, 238, 0.92);
   }
 
-  .menu-intro__delivery a {
+  .menu-masthead__delivery a {
+    color: var(--color-gold-light);
     font-weight: 600;
-    color: var(--color-teal);
+  }
+
+  .menu-masthead__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .menu-masthead a:focus-visible {
+    outline-color: var(--color-gold-light);
   }
 
   /* Category navigation strip */
   .category-nav {
     position: sticky;
-    top: 3.6rem;
+    top: 3.65rem;
     z-index: 30;
     background-color: var(--color-sand);
-    border-top: 1px solid var(--color-sand-border);
     border-bottom: 1px solid var(--color-sand-border);
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 820px) {
     .category-nav {
       top: 4.85rem;
     }
@@ -338,37 +467,66 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
   }
 
   .menu-content {
-    padding-top: 2.25rem;
+    padding-top: 2rem;
   }
 
-  .menu-search {
-    margin-bottom: 2.25rem;
-    max-width: 28rem;
+  .menu-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.5rem;
+    margin-bottom: 2rem;
   }
 
-  .menu-search__label {
-    display: block;
+  .diet-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .diet-pill {
+    min-height: 38px;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-sand-border);
+    background-color: var(--color-white);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
     font-weight: 600;
-    font-size: 0.9375rem;
-    margin-bottom: 0.4rem;
+    cursor: pointer;
+  }
+
+  .diet-pill:hover {
+    border-color: var(--color-teal);
+  }
+
+  .diet-pill.is-active {
+    background-color: var(--color-teal);
+    border-color: var(--color-teal);
+    color: var(--color-white);
   }
 
   .menu-search__input {
-    width: 100%;
-    min-height: 46px;
-    padding: 0.65rem 0.9rem;
-    border: 1.5px solid var(--color-sand-border);
-    border-radius: var(--radius-sm);
+    min-height: 40px;
+    min-width: 15rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--color-sand-border);
+    border-radius: 999px;
     background-color: var(--color-white);
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 0.94rem;
     color: var(--color-charcoal);
   }
 
-  .menu-search__empty {
-    margin-top: 0.75rem;
+  .menu-filter-empty {
+    padding: 1rem 1.25rem;
+    background-color: var(--color-sand);
+    border-radius: var(--radius-sm);
     color: var(--color-tamarind);
-    font-weight: 500;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
   }
 
   .menu-sections {
@@ -379,14 +537,14 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
   .menu-category {
     scroll-margin-top: 8.5rem;
     display: grid;
-    gap: 0.5rem 2.75rem;
+    gap: 0.65rem 2.75rem;
     grid-template-columns: 1fr;
   }
 
   @media (min-width: 860px) {
     .menu-category {
       scroll-margin-top: 9.8rem;
-      grid-template-columns: 16.5rem 1fr;
+      grid-template-columns: 17rem 1fr;
       align-items: start;
       padding-top: 0.5rem;
     }
@@ -398,7 +556,7 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
   }
 
   .menu-category__head {
-    padding-bottom: 0.65rem;
+    padding-bottom: 0.7rem;
     border-bottom: 1.5px solid var(--color-gold);
   }
 
@@ -414,9 +572,9 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
   }
 
   .menu-category__desc {
-    margin-top: 0.4rem;
+    margin-top: 0.45rem;
     color: var(--color-charcoal-muted);
-    font-size: 0.9375rem;
+    font-size: 0.92rem;
   }
 
   .dish-list {
@@ -428,10 +586,10 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
   .dish-row {
     scroll-margin-top: 9.5rem;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1rem 0.5rem;
+    padding: 1rem 0.65rem;
     border-bottom: 1px solid var(--color-sand-border);
     border-radius: var(--radius-sm);
     transition: background-color 180ms ease;
@@ -440,6 +598,21 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
   .dish-row:target {
     background-color: var(--color-sand);
     border-bottom-color: var(--color-gold);
+  }
+
+  .dish-row__thumb {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid var(--color-sand-border);
+  }
+
+  .dish-row__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .dish-row__main {
@@ -473,13 +646,18 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1rem;
+    gap: 0.45rem 0.95rem;
   }
 
   .dish-row__serves {
     font-size: 0.84rem;
     font-weight: 600;
     color: var(--color-teal);
+  }
+
+  .dish-row__photo-note {
+    font-size: 0.78rem;
+    color: var(--color-charcoal-muted);
   }
 
   .dish-row__desc {
@@ -495,11 +673,12 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
     color: var(--color-teal);
     white-space: nowrap;
     flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
   }
 
   .menu-enquiry {
     margin-top: 3rem;
-    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    padding: clamp(1.5rem, 3.5vw, 2.35rem);
     background-color: var(--color-teal);
     color: var(--color-white);
     border-radius: var(--radius-md);
@@ -512,8 +691,8 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
   }
 
   .menu-enquiry__title {
-    color: var(--color-white);
-    font-size: 1.45rem;
+    color: var(--color-ivory);
+    font-size: 1.5rem;
   }
 
   .menu-enquiry__copy {
@@ -524,7 +703,7 @@ const showSearch = totalItems >= MENU_META.searchThreshold;
   .menu-enquiry__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.7rem;
   }
 
   .menu-enquiry a:focus-visible {
