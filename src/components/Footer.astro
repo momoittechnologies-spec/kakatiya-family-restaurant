@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logoImg from '../assets/images/kakatiya-logo.png';
+import lockupLightImg from '../assets/images/kakatiya-lockup-light.png';
 import { BUSINESS, getMapAction, getWhatsAppHref } from '../data/business';
 
 interface Props {
@@ -15,21 +15,16 @@ const whatsappHref = getWhatsAppHref();
 <footer class="site-footer">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
-      <div class="site-footer__identity">
-        <Image
-          src={logoImg}
-          alt={`${BUSINESS.name} circular emblem`}
-          width={96}
-          height={96}
-          class="site-footer__logo"
-          loading="lazy"
-        />
-        <div>
-          <p class="site-footer__title">{BUSINESS.name}</p>
-          <p class="site-footer__telugu telugu" lang="te">{BUSINESS.teluguName}</p>
-          <p class="site-footer__location">{BUSINESS.prominentLocation}</p>
-        </div>
-      </div>
+      <Image
+        src={lockupLightImg}
+        alt={`${BUSINESS.name} logo`}
+        width={640}
+        height={111}
+        class="site-footer__lockup"
+        loading="lazy"
+      />
+      <p class="site-footer__telugu telugu" lang="te">{BUSINESS.teluguName}</p>
+      <p class="site-footer__location">{BUSINESS.prominentLocation}</p>
       {
         BUSINESS.address.confirmedVisitorAddress && (
           <p class="site-footer__address">{BUSINESS.address.confirmedVisitorAddress}</p>
@@ -147,52 +142,37 @@ const whatsappHref = getWhatsAppHref();
     }
   }
 
-  .site-footer__identity {
-    display: flex;
-    align-items: center;
-    gap: 0.95rem;
-    margin-bottom: 0.9rem;
-  }
-
-  .site-footer__logo {
-    width: 3.75rem;
-    height: 3.75rem;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .site-footer__title {
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: var(--color-white);
-    line-height: 1.15;
+  .site-footer__lockup {
+    width: min(100%, 19.5rem);
+    height: auto;
+    margin-bottom: 0.55rem;
   }
 
   .site-footer__telugu {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--color-gold-light);
-    margin-top: 0.1rem;
+    margin-bottom: 0.25rem;
   }
 
   .site-footer__location {
-    font-size: 0.9375rem;
-    color: rgba(255, 248, 238, 0.85);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--color-ivory);
+    margin-bottom: 0.25rem;
   }
 
   .site-footer__address {
     max-width: 38ch;
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.6rem;
     font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--color-ivory);
+    color: rgba(255, 248, 238, 0.86);
     line-height: 1.5;
   }
 
   .site-footer__desc {
     max-width: 40ch;
     font-size: 0.9375rem;
-    color: rgba(255, 248, 238, 0.86);
+    color: rgba(255, 248, 238, 0.78);
     line-height: 1.55;
   }
 
