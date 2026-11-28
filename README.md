@@ -1,6 +1,6 @@
 # Kakatiya Family Restaurant — Kadapa
 
-Mobile-first static website for **Kakatiya Family Restaurant** (New Bus Stand area, Kadapa, Andhra Pradesh), built with Astro, TypeScript, and local self-hosted fonts (`DM Serif Text`, `DM Sans`, `Noto Sans Telugu`).
+Mobile-first static website for **Kakatiya Family Restaurant** (Railway Station Road, Kadapa, Andhra Pradesh), built with Astro, TypeScript, and local self-hosted fonts (`DM Serif Text`, `DM Sans`, `Noto Sans Telugu`).
 
 ## Local Development
 

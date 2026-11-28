@@ -88,10 +88,10 @@ export const BUSINESS: BusinessConfig = {
   name: 'Kakatiya Family Restaurant',
   teluguName: 'కాకతీయ ఫ్యామిలీ రెస్టారెంట్',
   shortName: 'Kakatiya',
-  locality: 'New Bus Stand area',
+  locality: 'Railway Station Road',
   city: 'Kadapa',
   state: 'Andhra Pradesh',
-  prominentLocation: 'New Bus Stand area, Kadapa',
+  prominentLocation: 'Railway Station Road, Kadapa',
   cuisineSummary:
     'Hyderabadi and Arabian chicken mandi alongside fiery Andhra chicken roasts, chicken starters, and evening bajji.',
   phoneDisplay: '+91 95505 22214',
@@ -130,7 +130,7 @@ export const BUSINESS: BusinessConfig = {
         id: 'seating',
         label: 'Family Seating Enquiry',
         message:
-          'Hi Kakatiya Family Restaurant, we are planning a family meal near New Bus Stand, Kadapa. Could you share seating availability?',
+          'Hi Kakatiya Family Restaurant, we are planning a family meal on Railway Station Road, Kadapa. Could you share seating availability?',
       },
       {
         id: 'mandi',
@@ -185,7 +185,7 @@ export const CULINARY_PILLARS: CulinaryPillar[] = [
     title: 'Evening Bites & Comfort Rice',
     subtitle: 'Aratikaya Bajji, Mirpakaya Bajji & Tomato Rice',
     description:
-      'Crisp, hot plantain and chilli bajji paired with comforting Tomato Rice—giving families and evening visitors near New Bus Stand, Kadapa plenty of choice across appetites.',
+      'Crisp, hot plantain and chilli bajji paired with comforting Tomato Rice—giving families and evening visitors on Railway Station Road, Kadapa plenty of choice across appetites.',
     href: '/menu/#evening-bites',
   },
 ];
@@ -199,7 +199,7 @@ export const RESTAURANT_FAQS: FaqItem[] = [
   {
     question: 'Where is Kakatiya Family Restaurant located?',
     answer:
-      'Kakatiya Family Restaurant is located at 3/337-1-2, Nayak Sab Street, Opp. Andhra Spice, in the New Bus Stand area, Kadapa, Andhra Pradesh 516001. Visitors can open the Google listing directly from the Home or Visit Us page or call +91 95505 22214.',
+      'Kakatiya Family Restaurant is located at 3/337-1-2, Nayak Sab Street, Opp. Andhra Spice, Railway Station Road, Kadapa, Andhra Pradesh 516001. Visitors can open the Google listing directly from the Home or Visit Us page or call +91 95505 22214.',
   },
   {
     question: 'How can families check today’s menu, seating, or mandi portions?',
@@ -209,7 +209,7 @@ export const RESTAURANT_FAQS: FaqItem[] = [
   {
     question: 'Can we order Kakatiya Family Restaurant food online in Kadapa?',
     answer:
-      'Yes. Delivery is available through the official Kakatiya Family Restaurant outlet on Swiggy for New Bus Stand area, Kadapa, where live delivery menu items and prices are listed.',
+      'Yes. Delivery is available through the official Kakatiya Family Restaurant outlet on Swiggy in Kadapa, where live delivery menu items and prices are listed.',
   },
 ];
 
