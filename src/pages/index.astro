@@ -2,6 +2,7 @@
 import { Image, Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CulinaryMarquee from '../components/CulinaryMarquee.astro';
+import SocialProfilesSection from '../components/SocialProfilesSection.astro';
 import WhatsAppConcierge from '../components/WhatsAppConcierge.astro';
 import heroMandiDesktop from '../assets/images/hero-mandi-desktop.jpg';
 import heroMandiMobile from '../assets/images/hero-mandi-mobile.jpg';
@@ -420,6 +421,9 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
       </div>
     </div>
   </section>
+
+  <!-- Middle Showcase: Social & Official Profiles (Deep Deccan Jewel Band) -->
+  <SocialProfilesSection pageKey="home" />
 
   <!-- 5. Local Visitor FAQ (Warm Sand, SEO FAQPage backed) -->
   <section class="section section--sand" aria-labelledby="faq-heading">
