@@ -38,7 +38,7 @@ export interface MenuItem {
 
 export const MENU_META = {
   pageTitleHeading: 'Menu Highlights',
-  searchThreshold: 20,
+  searchThreshold: 8,
 };
 
 export const MENU_CATEGORIES: MenuCategory[] = [

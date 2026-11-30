@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Mobile-first website for Kakatiya Family Restaurant, New Bus Stand area, Kadapa, Andhra Pradesh.",
+  "description": "Mobile-first website for Kakatiya Family Restaurant, Railway Station Road, Kadapa, Andhra Pradesh.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

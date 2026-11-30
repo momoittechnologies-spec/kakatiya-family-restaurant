@@ -5,7 +5,7 @@ const rawSiteUrl =
   process.env.SITE_URL ||
   process.env.PUBLIC_SITE_URL ||
   process.env.CF_PAGES_URL ||
-  'https://kakatiya-family-restaurant.pages.dev';
+  'https://kakatiya-family-restaurant.momoit-technologies.workers.dev';
 
 const siteUrl = rawSiteUrl.startsWith('http') ? rawSiteUrl : `https://${rawSiteUrl}`;
 const isPreviewBuild =

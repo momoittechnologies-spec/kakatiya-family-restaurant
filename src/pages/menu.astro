@@ -10,7 +10,8 @@ import {
 } from '../data/menu';
 import { buildBreadcrumbJsonLd, buildRestaurantJsonLd } from '../lib/schema';
 
-const siteOrigin = Astro.site ?? new URL('https://kakatiya-family-restaurant.pages.dev');
+const siteOrigin =
+  Astro.site ?? new URL('https://kakatiya-family-restaurant.momoit-technologies.workers.dev');
 const jsonLd = [
   buildRestaurantJsonLd(siteOrigin),
   buildBreadcrumbJsonLd(siteOrigin, [
@@ -143,20 +144,49 @@ const whatsappHref = getWhatsAppHref(
               <label for="menu-search-input" class="sr-only">
                 Search dishes (English or Telugu)
               </label>
+              <svg
+                class="menu-search__icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
               <input
                 id="menu-search-input"
                 type="search"
-                placeholder="Search dishes..."
+                placeholder="Search dishes (English or Telugu)..."
                 autocomplete="off"
                 class="menu-search__input"
               />
+              <button
+                type="button"
+                id="menu-search-clear"
+                class="menu-search__clear"
+                aria-label="Clear dish search"
+                hidden
+              >
+                ✕
+              </button>
             </div>
           )
         }
       </div>
 
+      <p id="menu-result-status" class="menu-result-status" aria-live="polite">
+        Showing all {totalItems} dishes
+      </p>
+
       <p id="menu-filter-empty" class="menu-filter-empty" hidden>
-        No dishes match this filter. Switch back to “All dishes” to browse everything.
+        No dishes match this filter. Switch back to “All dishes” or clear the search to browse
+        everything.
       </p>
 
       <div class="menu-sections">
@@ -309,15 +339,21 @@ const whatsappHref = getWhatsAppHref(
     (function () {
       var activeDiet = 'all';
       var searchInput = document.getElementById('menu-search-input');
+      var clearBtn = document.getElementById('menu-search-clear');
+      var statusEl = document.getElementById('menu-result-status');
       var emptyMsg = document.getElementById('menu-filter-empty');
       var pills = document.querySelectorAll('[data-diet-filter]');
+      var catLinks = Array.from(document.querySelectorAll('.category-nav__link'));
+      var catSections = Array.from(document.querySelectorAll('.menu-category'));
+      var totalCount = document.querySelectorAll('.dish-row').length;
 
       function applyFilters() {
-        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
-        var sections = document.querySelectorAll('.menu-category');
+        var rawQ = searchInput ? searchInput.value.trim() : '';
+        var q = rawQ.toLowerCase();
+        if (clearBtn) clearBtn.hidden = rawQ.length === 0;
         var totalVisible = 0;
 
-        sections.forEach(function (sec) {
+        catSections.forEach(function (sec) {
           var rows = sec.querySelectorAll('[data-dish-search]');
           var visibleInSec = 0;
           rows.forEach(function (row) {
@@ -332,6 +368,18 @@ const whatsappHref = getWhatsAppHref(
           sec.hidden = visibleInSec === 0;
           totalVisible += visibleInSec;
         });
+
+        if (statusEl) {
+          if (activeDiet === 'all' && !rawQ) {
+            statusEl.textContent = 'Showing all ' + totalCount + ' dishes';
+          } else {
+            var parts = ['Showing ' + totalVisible + ' dish' + (totalVisible === 1 ? '' : 'es')];
+            if (activeDiet === 'veg') parts.push('Vegetarian');
+            if (activeDiet === 'non-veg') parts.push('Non-vegetarian');
+            if (rawQ) parts.push('for “' + rawQ + '”');
+            statusEl.textContent = parts.join(' · ');
+          }
+        }
 
         if (emptyMsg) emptyMsg.hidden = totalVisible > 0;
       }
@@ -350,6 +398,59 @@ const whatsappHref = getWhatsAppHref(
 
       if (searchInput) {
         searchInput.addEventListener('input', applyFilters);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+
+      // Active category scroll-spy for sticky category pills
+      function setActiveCategory(id) {
+        catLinks.forEach(function (link) {
+          var href = link.getAttribute('href') || '';
+          var active = href === '#' + id;
+          link.classList.toggle('is-active', active);
+          if (active) {
+            link.setAttribute('aria-current', 'true');
+            if (link.scrollIntoView) {
+              link.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+            }
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      if (catLinks.length && catSections.length) {
+        setActiveCategory(catSections[0].id);
+
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting && !entry.target.hidden) {
+                  setActiveCategory(entry.target.id);
+                }
+              });
+            },
+            { rootMargin: '-150px 0px -60% 0px', threshold: 0.01 }
+          );
+
+          catSections.forEach(function (sec) {
+            observer.observe(sec);
+          });
+        }
+
+        catLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            var id = (link.getAttribute('href') || '').replace(/^#/, '');
+            if (id) setActiveCategory(id);
+          });
+        });
       }
     })();
   </script>
@@ -469,10 +570,15 @@ const whatsappHref = getWhatsAppHref(
   }
 
   .category-nav__link:hover,
-  .category-nav__link:focus-visible {
+  .category-nav__link:focus-visible,
+  .category-nav__link.is-active {
     background-color: var(--color-teal);
     border-color: var(--color-teal);
     color: var(--color-white);
+  }
+
+  .category-nav__link.is-active {
+    box-shadow: 0 2px 0 var(--color-gold);
   }
 
   .menu-content {
@@ -490,26 +596,26 @@ const whatsappHref = getWhatsAppHref(
 
   .diet-filter {
     display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
     gap: 0.45rem;
     width: 100%;
   }
 
-  .diet-filter::-webkit-scrollbar {
-    display: none;
+  @media (min-width: 720px) {
+    .diet-filter {
+      width: auto;
+    }
   }
 
   .diet-pill {
     min-height: 38px;
-    padding: 0.35rem 0.9rem;
+    padding: 0.34rem 0.8rem;
     border-radius: 999px;
     border: 1px solid var(--color-sand-border);
     background-color: var(--color-white);
     color: var(--color-charcoal);
     font-family: var(--font-sans);
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 600;
     white-space: nowrap;
     flex-shrink: 0;
@@ -526,16 +632,76 @@ const whatsappHref = getWhatsAppHref(
     color: var(--color-white);
   }
 
+  .menu-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 20rem;
+  }
+
+  .menu-search__icon {
+    position: absolute;
+    left: 0.9rem;
+    color: var(--color-charcoal-muted);
+    pointer-events: none;
+  }
+
   .menu-search__input {
-    min-height: 40px;
-    min-width: 15rem;
-    padding: 0.45rem 0.85rem;
+    width: 100%;
+    min-height: 42px;
+    padding: 0.45rem 2.3rem 0.45rem 2.35rem;
     border: 1px solid var(--color-sand-border);
     border-radius: 999px;
     background-color: var(--color-white);
     font-family: var(--font-sans);
     font-size: 0.94rem;
     color: var(--color-charcoal);
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .menu-search__input::-webkit-search-cancel-button,
+  .menu-search__input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .menu-search__input:focus {
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px rgba(184, 137, 55, 0.22);
+    outline: none;
+  }
+
+  .menu-search__clear {
+    position: absolute;
+    right: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    border: 0;
+    background-color: var(--color-sand);
+    color: var(--color-teal);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .menu-search__clear[hidden] {
+    display: none;
+  }
+
+  .menu-search__clear:hover {
+    background-color: var(--color-sand-deep);
+  }
+
+  .menu-result-status {
+    margin-bottom: 1.25rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--color-charcoal-muted);
   }
 
   .menu-filter-empty {

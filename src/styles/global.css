@@ -401,6 +401,10 @@ a:hover {
   border-bottom: 0.46rem solid currentColor;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

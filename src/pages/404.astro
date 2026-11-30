@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BUSINESS, getWhatsAppHref } from '../data/business';
+
+const whatsappHref = getWhatsAppHref(
+  "Hi Kakatiya Family Restaurant, I'd like help finding your menu or location in Kadapa."
+);
+---
+
+<BaseLayout
+  title={`Page Not Found | ${BUSINESS.name}, ${BUSINESS.city}`}
+  description={`Explore chicken mandi, Andhra chicken dishes, and visiting details for ${BUSINESS.name} on ${BUSINESS.prominentLocation}.`}
+  pageKey="home"
+>
+  <section class="not-found">
+    <div class="container not-found__inner">
+      <p class="eyebrow">404 · Page Not Found</p>
+      <h1 class="not-found__title">
+        This table isn’t set, <em class="display-italic">let’s guide you back</em>
+      </h1>
+      <p class="not-found__copy">
+        The link you opened may have moved or been mistyped. Explore our Hyderabadi &amp; Arabian
+        chicken mandi highlights, check our Railway Station Road address, or message us directly.
+      </p>
+
+      <div class="not-found__actions">
+        <a href="/menu/" class="btn btn--primary">Explore Menu Highlights</a>
+        <a href="/" class="btn btn--secondary">Back to Home</a>
+        <a href="/visit/" class="btn btn--secondary">Visit &amp; Map Details</a>
+        {
+          whatsappHref && (
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp"
+              data-track-event="whatsapp_click"
+              data-track-page="404"
+              data-track-placement="404_actions"
+            >
+              Ask on WhatsApp ↗
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(4rem, 9vw, 6.5rem);
+    background: radial-gradient(
+      circle at 50% 0%,
+      rgba(184, 137, 55, 0.12) 0%,
+      rgba(255, 248, 238, 0) 60%
+    );
+  }
+
+  .not-found__inner {
+    max-width: 44rem;
+    text-align: left;
+  }
+
+  .not-found__title {
+    margin-top: 0.55rem;
+    color: var(--color-teal);
+  }
+
+  .not-found__title em {
+    color: var(--color-teal-soft);
+  }
+
+  .not-found__copy {
+    margin-top: 0.9rem;
+    color: var(--color-charcoal-muted);
+    max-width: 52ch;
+    font-size: 1.02rem;
+  }
+
+  .not-found__actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

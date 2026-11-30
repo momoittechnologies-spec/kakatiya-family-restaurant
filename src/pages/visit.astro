@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyAddressButton from '../components/CopyAddressButton.astro';
 import WhatsAppConcierge from '../components/WhatsAppConcierge.astro';
 import { BUSINESS, RESTAURANT_FAQS, getMapAction } from '../data/business';
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildRestaurantJsonLd } from '../lib/schema';
 
-const siteOrigin = Astro.site ?? new URL('https://kakatiya-family-restaurant.pages.dev');
+const siteOrigin =
+  Astro.site ?? new URL('https://kakatiya-family-restaurant.momoit-technologies.workers.dev');
 const jsonLd = [
   buildRestaurantJsonLd(siteOrigin),
   buildFaqJsonLd(),
@@ -119,6 +121,11 @@ const mapAction = getMapAction();
           >
             {mapAction.label}
           </a>
+          {
+            BUSINESS.address.confirmedVisitorAddress && (
+              <CopyAddressButton addressText={BUSINESS.address.confirmedVisitorAddress} />
+            )
+          }
         </div>
       </div>
 

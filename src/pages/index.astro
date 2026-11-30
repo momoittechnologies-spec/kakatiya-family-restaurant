@@ -1,6 +1,7 @@
 ---
 import { Image, Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CopyAddressButton from '../components/CopyAddressButton.astro';
 import CulinaryMarquee from '../components/CulinaryMarquee.astro';
 import SocialProfilesSection from '../components/SocialProfilesSection.astro';
 import WhatsAppConcierge from '../components/WhatsAppConcierge.astro';
@@ -17,7 +18,8 @@ import {
 import { getCategoriesWithItems, getFeaturedDishes } from '../data/menu';
 import { buildFaqJsonLd, buildRestaurantJsonLd } from '../lib/schema';
 
-const siteOrigin = Astro.site ?? new URL('https://kakatiya-family-restaurant.pages.dev');
+const siteOrigin =
+  Astro.site ?? new URL('https://kakatiya-family-restaurant.momoit-technologies.workers.dev');
 const jsonLd = [buildRestaurantJsonLd(siteOrigin), buildFaqJsonLd()];
 const featuredDishes = getFeaturedDishes();
 const categories = getCategoriesWithItems();
@@ -76,7 +78,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
           <Picture
             src={heroMandiDesktop}
             widths={[560, 820, 1040]}
-            sizes="(min-width: 860px) 58vw, 1px"
+            sizes="(min-width: 900px) 58vw, 1px"
             formats={['avif', 'webp']}
             alt={BUSINESS.heroPhoto.alt}
             class="jewel-frame__img jewel-frame__img--desktop"
@@ -87,7 +89,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
           <Picture
             src={heroMandiMobile}
             widths={[380, 620, 935]}
-            sizes="(max-width: 859px) 94vw, 1px"
+            sizes="(max-width: 899px) 94vw, 1px"
             formats={['avif', 'webp']}
             alt={BUSINESS.heroPhoto.alt}
             class="jewel-frame__img jewel-frame__img--mobile"
@@ -489,6 +491,11 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
             >
               Order on Swiggy
             </a>
+            {
+              BUSINESS.address.confirmedVisitorAddress && (
+                <CopyAddressButton addressText={BUSINESS.address.confirmedVisitorAddress} />
+              )
+            }
           </div>
         </div>
 
@@ -1345,19 +1352,54 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
     background-color: var(--color-ivory);
     border: 1px solid var(--color-sand-border);
     border-radius: var(--radius-md);
-    padding: 1rem 1.25rem;
+    padding: 0.95rem 1.25rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
   }
 
   .faq-item[open] {
     border-color: var(--color-gold);
+    box-shadow: 0 10px 26px rgba(7, 63, 61, 0.07);
   }
 
   .faq-item__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     font-weight: 700;
     font-size: 1.03rem;
     color: var(--color-teal);
     cursor: pointer;
-    list-style-position: inside;
+    list-style: none;
+  }
+
+  .faq-item__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__q::after {
+    content: '+';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-color: var(--color-sand);
+    border: 1px solid var(--color-sand-border);
+    color: var(--color-teal);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+
+  .faq-item[open] .faq-item__q::after {
+    content: '−';
+    background-color: var(--color-teal);
+    border-color: var(--color-teal);
+    color: var(--color-gold-light);
   }
 
   .faq-item__a {
@@ -1509,7 +1551,7 @@ const bajjiFeature = featuredDishes.find((d) => d.id === 'aratikaya-bajji');
   .visit-concierge__photo figcaption {
     margin-top: 0.5rem;
     font-size: 0.875rem;
-    color: rgba(255, 248, 238, 0.82);
+    color: var(--color-charcoal-muted);
   }
 
   /* ================= GALLERY ================= */

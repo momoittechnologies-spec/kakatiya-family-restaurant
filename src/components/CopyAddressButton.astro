@@ -1,0 +1,81 @@
+---
+interface Props {
+  addressText: string;
+  label?: string;
+}
+
+const { addressText, label = 'Copy Address' } = Astro.props;
+---
+
+<button
+  type="button"
+  class="btn btn--secondary copy-addr-btn"
+  data-copy-address={addressText}
+  data-default-label={label}
+>
+  <svg
+    class="copy-addr-btn__icon"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+  </svg>
+  <span class="copy-addr-btn__text" aria-live="polite">{label}</span>
+</button>
+
+<script is:inline>
+  (function () {
+    if (window.__kakatiyaCopyBound) return;
+    window.__kakatiyaCopyBound = true;
+
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target instanceof Element ? ev.target.closest('[data-copy-address]') : null;
+      if (!btn) return;
+      var text = btn.getAttribute('data-copy-address') || '';
+      var defaultLabel = btn.getAttribute('data-default-label') || 'Copy Address';
+      var labelEl = btn.querySelector('.copy-addr-btn__text');
+      if (!text || !navigator.clipboard || !navigator.clipboard.writeText) return;
+
+      navigator.clipboard
+        .writeText(text)
+        .then(function () {
+          btn.classList.add('is-copied');
+          if (labelEl) labelEl.textContent = 'Address Copied ✓';
+          window.clearTimeout(btn.__copyTimer);
+          btn.__copyTimer = window.setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (labelEl) labelEl.textContent = defaultLabel;
+          }, 2200);
+        })
+        .catch(function () {});
+    });
+  })();
+</script>
+
+<style>
+  .copy-addr-btn {
+    border-color: var(--color-sand-border);
+    background-color: var(--color-white);
+    color: var(--color-teal);
+  }
+
+  .copy-addr-btn:hover,
+  .copy-addr-btn:focus-visible {
+    background-color: var(--color-sand);
+    border-color: var(--color-teal);
+  }
+
+  .copy-addr-btn.is-copied {
+    background-color: var(--color-teal);
+    border-color: var(--color-teal);
+    color: var(--color-gold-light);
+  }
+</style>
